@@ -502,6 +502,44 @@ for (const word of anchorWords.keys()) {
 }
 console.log(`  链库 ${chains.length} 条，覆盖起点 ${chainStarts.size} 个，每日链前缀 ${dailyPrefixes.size} 条`);
 
+// —— 内容 id 规则（ADR 0006）：跨板块全局唯一、新板块带前缀、只增不删 ——
+// 主键是 (kid_id, idiom_id)，board 不在主键里，所以 id 必须全局唯一；目前没有别的地方在查。
+// 成语/古诗是存量 id（无前缀），识字用 zi-；以后的新板块必须在这里登记前缀（乘法口诀计划 kk-）。
+const ID_PREFIX = { idiom: null, poem: null, shizi: 'zi-' };
+const idSeen = new Map();
+for (const b of BOARDS) {
+  if (!(b.board in ID_PREFIX)) fail(`板块 ${b.board} 没在 ID_PREFIX 里登记前缀（新板块必须带前缀）`);
+  const prefix = ID_PREFIX[b.board];
+  const dir = path.join(SRC, b.dir);
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const items = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    for (const it of items) {
+      const where = `${b.board}/${f}`;
+      if (idSeen.has(it.id)) fail(`id「${it.id}」重复：${idSeen.get(it.id)} 与 ${where}`);
+      else idSeen.set(it.id, where);
+      if (prefix && !String(it.id).startsWith(prefix)) fail(`${b.board} 的 id「${it.id}」缺前缀 ${prefix}`);
+    }
+  }
+}
+console.log(`  内容 id ${idSeen.size} 个，跨板块全局唯一`);
+
+// 只增不删：改 id 等于删掉一条进度，必须显式迁移。基线用 `npm run baseline:ids` 更新。
+// 基线缺失按错误处理——这是止住静默丢进度的唯一闸门，不能静默跳过。
+const baselinePath = path.join(SRC, 'id-baseline.json');
+if (process.argv.includes('--write-baseline')) {
+  if (errors) {
+    console.error('  有错误，拒绝写 id 基线');
+  } else {
+    fs.writeFileSync(baselinePath, JSON.stringify([...idSeen.keys()].sort(), null, 2) + '\n');
+    console.log(`  已写入 id 基线（${idSeen.size} 个）`);
+  }
+} else if (!fs.existsSync(baselinePath)) {
+  fail('缺少 content/id-baseline.json——id 只增不删的闸门不能缺席，首次用 npm run baseline:ids 生成');
+} else {
+  const gone = JSON.parse(fs.readFileSync(baselinePath, 'utf8')).filter((id) => !idSeen.has(id));
+  for (const id of gone) fail(`内容 id「${id}」从基线里消失了——改 id 等于删除，必须走显式迁移`);
+}
+
 console.log('\n========================================');
 if (errors) { console.error(`共 ${errors} 个问题`); process.exit(1); }
 console.log('全部通过 ✓');

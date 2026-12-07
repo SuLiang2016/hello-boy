@@ -6,6 +6,7 @@
   "scripts": {
     "build:content": "node scripts/build-content.js",
     "validate:content": "node scripts/validate-content.js",
+    "baseline:ids": "node scripts/validate-content.js --write-baseline",
     "audit:glyphs": "node scripts/audit-glyphs.js",
     "build": "npm run build:content && vite build",
     "start": "node server/index.js",

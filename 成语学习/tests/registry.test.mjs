@@ -1,9 +1,10 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { rmSync } from 'node:fs';
+import { rmSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // stars.js 会连带打开 sqlite；把数据目录指到临时目录，测试绝不碰 成语学习/data/
 const sandbox = join(tmpdir(), `cyly-registry-test-${process.pid}`);
@@ -58,4 +59,26 @@ test('装扮目录 id 不重复、槽位与价格是合法值', () => {
       assert.ok(Number.isInteger(o.price) && o.price > 0, `${where}装扮 ${o.id} 价格异常：${o.price}`);
     }
   }
+});
+
+// ADR 0007：星星是存量——每条内容最多一次性给 2★，目录总价要吃掉这笔供给。
+// 2026-12-07 立规则时目录 396★、产星上限 470★，已知缺口 74★。
+// 棘轮：缺口必须正好是 KNOWN_GAP——变大要红；补货把缺口补小了也要红，逼你同步调小这个数。
+const KNOWN_GAP = 74;
+const CONTENT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'content');
+
+test('装扮目录总价跟得上内容的一次性产星供给', () => {
+  let items = 0;
+  for (const b of SERVER_BOARDS) {
+    const dir = join(CONTENT_DIR, b.dir);
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+      items += JSON.parse(readFileSync(join(dir, f), 'utf8')).length;
+    }
+  }
+  const supply = 2 * items;
+  const catalog = SERVER_OUTFITS.reduce((n, o) => n + o.price, 0);
+  const gap = supply - catalog;
+  assert.equal(Math.max(0, gap), KNOWN_GAP,
+    `产星供给 ${supply}★（${items} 条 × 2★）− 目录 ${catalog}★ = 缺口 ${Math.max(0, gap)}★，应为 ${KNOWN_GAP}★。`
+    + '加内容没加货就红了；补了货要把 KNOWN_GAP 调小');
 });

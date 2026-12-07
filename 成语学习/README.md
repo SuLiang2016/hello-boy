@@ -33,7 +33,8 @@
 
 ```bash
 npm install
-npm run validate:content   # 校验 ../content 下的内容质量
+npm run validate:content   # 校验 ../content 下的内容质量（含 id 全局唯一/前缀/只增不删）
+npm run baseline:ids       # 内容 id 有新增后更新 content/id-baseline.json（有错误时拒绝写）
 npm test                   # 接龙/识字规则 + 前后端注册表一致性
 npm run audit:glyphs       # 识字卡部首·笔画·拼音机器核对，需先装内容生产用的临时依赖：
                            #   npm i --no-save cnchar cnchar-radical hanzi-writer-data
