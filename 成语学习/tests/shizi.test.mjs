@@ -318,15 +318,16 @@ test('三题的正确答案下标在整篇里分布均匀（防出题偷懒）',
 
 // ---------- 每日新学上限 ----------
 
-test('识字每天最多算学会 3 张，成语古诗不限', () => {
+test('每日新学上限：全平台合计 4 条，识字再加严到 3', () => {
   assert.equal(dailyCap('shizi'), 3);
   assert.equal(dailyCap('idiom'), null);
-  assert.equal(canLearnNew('shizi', 0), true);
-  assert.equal(canLearnNew('shizi', 2), true);
-  assert.equal(canLearnNew('shizi', 3), false);
-  assert.equal(canLearnNew('shizi', 99), false);
-  assert.equal(canLearnNew('idiom', 99), true);
-  assert.equal(canLearnNew('poem', 99), true);
+  assert.equal(canLearnNew('shizi', 0, 0), true);
+  assert.equal(canLearnNew('shizi', 2, 2), true);
+  assert.equal(canLearnNew('shizi', 3, 3), false);
+  assert.equal(canLearnNew('shizi', 0, 4), false);
+  assert.equal(canLearnNew('idiom', 3, 3), true);
+  assert.equal(canLearnNew('idiom', 4, 4), false);
+  assert.equal(canLearnNew('poem', 0, 4), false);
 });
 
 // ---------- 每日复习上限与给星判定 ----------

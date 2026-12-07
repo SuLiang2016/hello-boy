@@ -139,9 +139,10 @@ function openChain() {
           <p style="color: var(--muted); margin: 0 0 10px">{{ b.desc }}</p>
           <div class="bar"><div :style="{ width: percent(b.learned, b.total) + '%', background: b.color }"></div></div>
           <b style="font-size: 17px">{{ b.learned }} / {{ b.total }} {{ b.unit }}</b>
-          <div v-if="b.key === 'shizi' && shiziCap" class="cap-mini" :class="{ full: shiziCap.reached }">
+          <div v-if="b.key === 'shizi' && shiziCap" class="cap-mini" :class="{ full: shiziCap.reached || shiziCap.globalReached }">
             <Icon name="check" :size="16" />
             <span v-if="shiziCap.reached">今天 {{ shiziCap.cap }} {{ b.unit }}已学满，明天接着学</span>
+            <span v-else-if="shiziCap.globalReached">今天的新学已经学满了，明天接着学</span>
             <span v-else>今天已学 {{ shiziCap.learnedToday }} / {{ shiziCap.cap }} {{ b.unit }}</span>
           </div>
           <div v-if="b.key === 'idiom'" class="chain-mini" @click.stop="openChain">

@@ -5,7 +5,7 @@ const { newSalt, hashPin, verifyPin, createSession, requireKid, requireParent } 
 const { calcStreak, grantNewBadges, localDate } = require('./badges');
 const { boardGroupKeys, boardOfItem, groupIndex } = require('./content');
 const {
-  BOARDS, unlockThreshold, dailyCap, canLearnNew,
+  BOARDS, unlockThreshold, dailyCap, effectiveCap, canLearnNew, GLOBAL_DAILY_CAP,
   pickDueToday, earnedReviewStar,
 } = require('./board-rules');
 const { OUTFITS, wallet, addEvent, ownedOutfits, equippedOf } = require('./stars');
@@ -107,15 +107,15 @@ router.post('/quiz-result', requireKid, (req, res) => {
   const prev = db.prepare('SELECT * FROM learned WHERE kid_id = ? AND idiom_id = ?').get(req.kidId, itemId);
   const prevStars = prev ? prev.stars : 0;
 
-  // 每日新学上限：识字一天最多算学会 3 张，超出的当天不记为学会（也就不产生未来的复习到期）。
+  // 每日新学上限：全平台合计最多 4 条，识字再加严到 3；超出的当天不记为学会（也就不产生未来的复习到期）。
   // 重测已经学会的内容不受限制——那是把 1 星提到 2 星，不是新学。
-  if (passed && prevStars === 0 && !canLearnNew(board, boardNewToday(req.kidId, today, board))) {
+  if (passed && prevStars === 0 && !canLearnNew(board, boardNewToday(req.kidId, today, board), allNewToday(req.kidId, today))) {
     const after = buildProgress(req.kidId);
     return res.json({
       passed: true,
       capped: true,
       starsDelta: 0,
-      dailyCap: dailyCap(board),
+      dailyCap: effectiveCap(board),
       totalStars: after.totalStars,
       streak: after.streak,
       todayDone: after.todayDone,
@@ -528,6 +528,11 @@ function boardNewToday(kidId, date, board) {
   ).get(kidId, date, board)?.new_learned || 0;
 }
 
+// 全平台今天学了几条新的（全局上限用）。daily.new_learned 就是各板块的合计，直接读。
+function allNewToday(kidId, date) {
+  return db.prepare('SELECT new_learned FROM daily WHERE kid_id = ? AND date = ?').get(kidId, date)?.new_learned || 0;
+}
+
 function chainPlayStats(kidId, date) {
   return db.prepare(`
     SELECT COUNT(*) AS total,
@@ -599,13 +604,14 @@ function buildProgress(kidId) {
     }
   }
 
-  // 每日新学上限的当日情况，供前端提示「今天学满了」
+  // 每日新学上限的当日情况，供前端提示「今天学满了」。全局 4 条封顶，板块可更严
   const caps = {};
+  const newAllToday = allNewToday(kidId, today);
+  const globalReached = newAllToday >= GLOBAL_DAILY_CAP;
   for (const b of BOARDS) {
-    const cap = dailyCap(b.board);
-    if (cap === null) continue;
+    const cap = effectiveCap(b.board);
     const learnedToday = boardNewToday(kidId, today, b.board);
-    caps[b.board] = { cap, learnedToday, reached: learnedToday >= cap, unit: b.unit };
+    caps[b.board] = { cap, learnedToday, reached: learnedToday >= cap, globalReached, unit: b.unit };
   }
 
   return {

@@ -56,10 +56,10 @@ async function toggleRuby() {
 }
 
 const myStars = computed(() => session.starsOf(item.value?.id))
-// 今天识字学满了 3 张：还能读，但再测不算学会、不给星
+// 今天的新学学满了（全平台合计 4 条，识字 3 张）：还能读，但再测不算学会、不给星
 const capped = computed(() => {
   const c = session.progress?.caps?.[board.value]
-  return !!c && c.reached && myStars.value === 0
+  return !!c && (c.reached || c.globalReached) && myStars.value === 0
 })
 </script>
 
@@ -169,7 +169,7 @@ const capped = computed(() => {
         {{ myStars > 0 ? (myStars === 2 ? '再测一次玩玩' : '再测一次，全对拿两颗星！') : '开始测验' }}
       </button>
       <p v-if="capped" style="text-align: center; color: #C79213; font-size: 16px; margin-top: 10px">
-        今天 {{ session.progress.caps[board].cap }} {{ content.unitOf(board) }}识字已经学满了——这一张还能读，但今天再测不算学会，明天来正好。
+        今天的新学已经学满了——这一张还能读，但今天再测不算学会，明天来正好。
       </p>
       <p v-else style="text-align: center; color: var(--muted); font-size: 15px; margin-top: 10px">答对 3 题里的 2 题就能学会，不着急，可以多试几次</p>
     </div>

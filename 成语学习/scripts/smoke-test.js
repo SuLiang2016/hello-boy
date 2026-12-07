@@ -99,7 +99,8 @@ const j = (r) => r.json();
     db2.close();
   }
 
-  // 识字板块：完整板块口径（计入学会/复习/星星/打卡）+ 每日新学上限 3 张
+  // 识字板块：完整板块口径（计入学会/复习/星星/打卡）+ 每日新学上限（全局 4、识字 3）
+  // 此时已学 1 个成语 + 1 首古诗 = 2 条，所以识字只能再学 2 张就撞上全局上限
   p = await fetch(base + '/progress', { headers: H }).then(j);
   log('识字第一篇章解锁且不设锁', p.unlocked.includes(shiziGroup));
 
@@ -111,13 +112,16 @@ const j = (r) => r.json();
       method: 'POST', headers: H, body: JSON.stringify({ idiomId: shiziCards[i].id, correct: 3 }),
     }).then(j));
   }
-  log('识字前 3 张按顺序学会并给星', qz.slice(0, 3).every((x) => x.passed === true && x.capped !== true && x.starsDelta === 2));
-  log('第 4 张触发每日新学上限：不算学会、不给星', qz[3].passed === true && qz[3].capped === true && qz[3].starsDelta === 0 && qz[3].dailyCap === 3);
+  log('识字前 2 张按顺序学会并给星', qz.slice(0, 2).every((x) => x.passed === true && x.capped !== true && x.starsDelta === 2));
+  log('全局 4 条满了之后，识字新学被拦（不算学会、不给星，上限报识字 3）',
+    qz[2].passed === true && qz[2].capped === true && qz[2].starsDelta === 0 && qz[2].dailyCap === 3
+    && qz[3].capped === true && qz[3].starsDelta === 0);
 
   p = await fetch(base + '/progress', { headers: H }).then(j);
-  log('识字计入板块与进度，只记 3 张', p.boardCounts.shizi === 3 && !!p.learned[shiziCards[0].id] && !p.learned[shiziCards[3].id]);
-  log('识字星星进同一个钱包', p.totalStars === szStarsBefore + 6);
-  log('首页能读到今日识字上限情况', p.caps?.shizi?.cap === 3 && p.caps?.shizi?.learnedToday === 3 && p.caps?.shizi?.reached === true);
+  log('识字计入板块与进度，只记 2 张', p.boardCounts.shizi === 2 && !!p.learned[shiziCards[0].id] && !p.learned[shiziCards[2].id]);
+  log('识字星星进同一个钱包', p.totalStars === szStarsBefore + 4);
+  log('首页能读到今日上限情况：识字 2/3、全平台已满', p.caps?.shizi?.cap === 3 && p.caps?.shizi?.learnedToday === 2
+    && p.caps?.shizi?.reached === false && p.caps?.shizi?.globalReached === true && p.caps?.idiom?.cap === 4);
 
   // 上限只管新学：已经学会的识字卡重测仍可提星，不该被拦
   const reQuiz = await fetch(base + '/quiz-result', {
@@ -139,7 +143,7 @@ const j = (r) => r.json();
     const srow = dbs.prepare('SELECT board, next_review_date FROM learned WHERE kid_id = ? AND idiom_id = ?').get(me.id, shiziCards[0].id);
     log('识字首次学会写入 board=shizi 和复习日期', srow?.board === 'shizi' && !!srow.next_review_date);
     const sday = dbs.prepare("SELECT new_learned FROM daily_board WHERE kid_id = ? AND board = 'shizi' AND date = ?").get(me.id, today);
-    log('识字新学计入板块日统计且被上限截在 3', sday?.new_learned === 3);
+    log('识字新学计入板块日统计且被全局上限截在 2', sday?.new_learned === 2);
     dbs.prepare('UPDATE learned SET next_review_date = ? WHERE kid_id = ? AND idiom_id = ?').run(today, me.id, shiziCards[0].id);
     dbs.close();
 
@@ -228,7 +232,7 @@ const j = (r) => r.json();
   log('家长总览可读', Array.isArray(ov) && ov.length > 0);
   const kidOv = ov.find((k) => k.id === me.id) || ov[0];
   log('周报按板块给出成语/古诗/识字', kidOv.boardCounts?.poem >= 1 && kidOv.boardCounts?.shizi >= 1 &&
-    kidOv.week.byBoard.poem.newLearned >= 1 && kidOv.week.byBoard.shizi.newLearned >= 3);
+    kidOv.week.byBoard.poem.newLearned >= 1 && kidOv.week.byBoard.shizi.newLearned >= 2);
   log('家长周报含接龙局数与最长链', kidOv.week.chainPlays >= 1 && kidOv.week.chainMaxLength >= 6);
 
   const exp = await fetch(base + '/parent/export', { headers: PH }).then(j);

@@ -6,8 +6,10 @@ const BOARDS = [
   { board: 'shizi', dir: 'shizi', groupsFile: 'shizi-groups.json', groupsKey: 'shiziGroups', itemsKey: 'shiziItems', unit: '张', title: '识字篇章' },
 ];
 
-// 每日新学上限：识字每天最多算学会 3 张，其余板块不限。
-// 目的是锁住复习队列的日增量——每张卡会产生 5 个未来到期，不设上限一天学满 25 张就会堆出 125 条欠账。
+// 每日新学上限：全平台合计最多 4 条，个别板块可以更严（识字 3）。
+// 4 不是拍的：每条内容埋 5 次复习到期（第 1/3/7/14/30 天），复习上限 20 条/天，稳态 5 × 4 = 20 持平。
+// 上限管的是复习队列的日增量，所以按队列预算算，不给每个板块各拍一个数。
+const GLOBAL_DAILY_CAP = 4;
 const DAILY_CAPS = { shizi: 3 };
 
 // 每日复习上限：三个板块共用一条队列，超出的顺延到第二天（到期最久的先做，天然就是顺延）
@@ -27,8 +29,15 @@ function dailyCap(board) {
   return cap === undefined ? null : cap;
 }
 
-// 今天还能不能再把一张新卡记为「学会」
-function canLearnNew(board, learnedToday) {
+// 这个板块的实际日上限：全局封顶，板块可在其上更严
+function effectiveCap(board) {
+  const cap = dailyCap(board);
+  return cap === null ? GLOBAL_DAILY_CAP : Math.min(cap, GLOBAL_DAILY_CAP);
+}
+
+// 今天还能不能再把一张新卡记为「学会」：全局 4 条封顶，板块可在其上再加严
+function canLearnNew(board, learnedToday, learnedAllToday) {
+  if (learnedAllToday >= GLOBAL_DAILY_CAP) return false;
   const cap = dailyCap(board);
   return cap === null || learnedToday < cap;
 }
@@ -54,6 +63,6 @@ function earnedReviewStar({ remaining, reviewsToday, limit = REVIEW_DAILY_LIMIT 
 }
 
 module.exports = {
-  BOARDS, boardOf, unlockThreshold, dailyCap, canLearnNew,
+  BOARDS, boardOf, unlockThreshold, dailyCap, effectiveCap, canLearnNew, GLOBAL_DAILY_CAP,
   pickDueToday, earnedReviewStar, REVIEW_DAILY_LIMIT,
 };

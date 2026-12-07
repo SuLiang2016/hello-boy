@@ -158,8 +158,7 @@ const LETTERS = ['A', 'B', 'C', 'D']
           <div style="font-size: 52px">🌙</div>
           <h1>今天学满啦！</h1>
           <p style="font-size: 19px">
-            {{ content.nameOf(board) }}一天最多算学会 {{ result.dailyCap }} {{ content.unitOf(board) }}，你今天已经学满了。<br>
-            这一张还没记下，明天来接着学正好。
+            今天的新学已经学满了——这一张还没记下，明天来接着学正好。
           </p>
         </template>
 
