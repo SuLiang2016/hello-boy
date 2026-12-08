@@ -45,19 +45,20 @@ npm run dev                # 前端开发模式（5173，代理 API 到 4173）
 npm run smoke              # API 冒烟测试（需要一个运行中的服务）
 ```
 
-## 云端部署（腾讯云轻量应用服务器）
+## 云端部署（腾讯云）
 
-线上地址：<http://139.199.231.204/hello-boy/>（根路径 `/` 会 302 跳到该地址）
+线上地址：<http://123.206.218.112/hello-boy/>（根路径 `/` 会 302 跳到该地址）
+> 2026-12-08 迁机：旧实例 139.199.231.204 试用到期下线，数据从本机 `.workbuddy/backups/pre-deploy-20261027-2204.db` 恢复（10-27 之后的进度随旧实例丢失）。
 
 | 项 | 位置 |
 |----|------|
-| 服务器 | 广州地域 `lhins-rz6zpyi7`，Ubuntu 24.04，2C2G，公网 IP 139.199.231.204 |
-| 代码 | `/opt/hello-boy`（dist + server + src/assets/content.json + node_modules，运行用户 ubuntu） |
+| 服务器 | `123.206.218.112`，Ubuntu 24.04，3.7G 内存（ubuntu 用户，sudo 免密，密钥登录） |
+| 代码 | `/opt/hello-boy`（dist + server + src/ + node_modules，运行用户 ubuntu） |
 | 数据 | `/opt/hello-boy/data/app.db`（SQLite，WAL；改数据只动这个目录） |
-| 进程 | systemd `hello-boy.service`，监听 `127.0.0.1:4173`，开机自启 |
-| 入口 | nginx `sites-available/hello-boy`，`/hello-boy/` 剥前缀转发到 4173 |
-| 运行环境 | Node 22.22.2，装在 `/opt/node22`（`/usr/local/bin/node` 软链） |
-| 日志 | `journalctl -u hello-boy -f`；`/var/log/nginx/access.log` |
+| 进程 | systemd `hello-boy.service`，监听 `127.0.0.1:4173`（`server/config.json` 限定），开机自启 |
+| 入口 | nginx `sites-available/hello-boy`，`location /hello-boy/` 剥前缀转发到 4173；**多应用共存：一个应用一个路径前缀**，新应用照抄一个 location 块。原来的 Caddy 只挂着默认占位页，已停用 |
+| 运行环境 | 系统 node v22（`/usr/bin/node`） |
+| 日志 | `journalctl -u hello-boy -f`；`/var/log/nginx/` |
 
 部署在子路径，构建时必须带前缀（`vite.config.js` 读 `APP_BASE`，路由与 API 走 `import.meta.env.BASE_URL`）：
 
@@ -65,14 +66,14 @@ npm run smoke              # API 冒烟测试（需要一个运行中的服务�
 APP_BASE=/hello-boy/ npm run build      # Git Bash 里需加 MSYS_NO_PATHCONV=1，否则路径被转换
 ```
 
-日常更新流程（**`src/assets/content.json` 必须一起传**，服务端运行时读它，漏了所有读内容的接口都会 500）：
+日常更新流程（**`src/assets/content.json` 和 `src/math-logic.mjs` 必须一起传**，前者是服务端运行时读的内容，后者是六期起服务端 require 的共享规则模块，漏了会 MODULE_NOT_FOUND）：
 
 ```bash
 # 本机构建后打包上传
-tar czf /tmp/hello-boy-app.tar.gz -C 成语学习 dist server src/assets/content.json scripts/backup-db.js package.json package-lock.json
-scp /tmp/hello-boy-app.tar.gz ubuntu@139.199.231.204:/tmp/
+tar czf /tmp/hello-boy-app.tar.gz -C 成语学习 dist server src/assets/content.json src/math-logic.mjs scripts/backup-db.js package.json package-lock.json
+scp /tmp/hello-boy-app.tar.gz ubuntu@123.206.218.112:/tmp/
 # 服务器上替换并重启（data/ 不受影响）
-ssh ubuntu@139.199.231.204 'sudo tar xzf /tmp/hello-boy-app.tar.gz -C /opt/hello-boy && sudo systemctl restart hello-boy'
+ssh ubuntu@123.206.218.112 'sudo tar xzf /tmp/hello-boy-app.tar.gz -C /opt/hello-boy && sudo systemctl restart hello-boy'
 ```
 
 ### 部署前先备份数据、部署后对一把
@@ -81,19 +82,19 @@ ssh ubuntu@139.199.231.204 'sudo tar xzf /tmp/hello-boy-app.tar.gz -C /opt/hello
 
 ```bash
 # 在服务器上跑（服务运行中也安全：VACUUM INTO 读的是逻辑内容，WAL 里已提交的也一起落盘）
-scp 成语学习/scripts/backup-db.js ubuntu@139.199.231.204:/tmp/
-ssh ubuntu@139.199.231.204 'node --experimental-sqlite /tmp/backup-db.js 20261026-2030'
+scp 成语学习/scripts/backup-db.js ubuntu@123.206.218.112:/tmp/
+ssh ubuntu@123.206.218.112 'node --experimental-sqlite /tmp/backup-db.js 20261026-2030'
 ```
 
 快照写到 `data/backup/pre-deploy-<tag>.db`，同时打印十张表的行数。**部署完再用 `--check` 打一次当前库的行数，和快照那组数字一致才算过**——基准是本次快照打出来的数字，不是写死的常量：
 
 ```bash
-ssh ubuntu@139.199.231.204 'node --experimental-sqlite /tmp/backup-db.js --check'
+ssh ubuntu@123.206.218.112 'node --experimental-sqlite /tmp/backup-db.js --check'
 ```
 
 别直接 `cp app.db`——WAL 常态几百 KB，拷出来会少数据。回滚：`sudo systemctl stop hello-boy`，把快照拷回 `data/app.db` 并删掉同目录的 `-wal`/`-shm`，再启动。
 
-服务器原有 `delivery-assistant`（Java，8321，nginx `/govern-copilot/`）已按要求停用并取消开机自启，文件仍在 `/opt/delivery-assistant` 与 `/etc/systemd/system/delivery-assistant.service`；如需恢复：`sudo systemctl enable --now delivery-assistant` 并把 `sites-enabled` 里的旧站恢复（两者都用 `listen 80 default_server`，不能同时启用）。
+旧机（139.199.231.204，已下线）原有 `delivery-assistant`（Java，8321，nginx `/govern-copilot/`）已按要求停用并取消开机自启，文件仍在 `/opt/delivery-assistant` 与 `/etc/systemd/system/delivery-assistant.service`；如需恢复：`sudo systemctl enable --now delivery-assistant` 并把 `sites-enabled` 里的旧站恢复（两者都用 `listen 80 default_server`，不能同时启用）。
 
 ## 目录
 
