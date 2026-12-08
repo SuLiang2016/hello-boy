@@ -161,6 +161,9 @@ async function onRestoreFile(ev) {
               <span class="chip" style="color: #A67AB5; font-size: 16px">
                 <Icon name="link" :size="16" />接龙 {{ k.week?.chainPlays ?? 0 }} 局 · 最长 {{ k.week?.chainMaxLength ?? 0 }}
               </span>
+              <span class="chip" style="color: #4A7FB5; font-size: 16px">
+                <Icon name="star" :size="16" />口算 {{ k.week?.mathPlays ?? 0 }} 局 · 段位 {{ k.week?.mathMaxStage ?? 1 }}<template v-if="k.week?.mathBestSeconds != null"> · 最快 {{ Math.round(k.week.mathBestSeconds * 10) / 10 }} 秒</template>
+              </span>
               <span class="chip" style="color: #C79213; font-size: 16px"><Icon name="crown" :size="16" />牢记 {{ k.rememberedCount ?? 0 }}</span>
             </div>
           </div>

@@ -10,6 +10,8 @@ const {
 } = require('./board-rules');
 const { OUTFITS, wallet, addEvent, ownedOutfits, equippedOf } = require('./stars');
 const { DAILY_LENGTH, getDailyChain, getFreeChain, getChainById } = require('./chain');
+// 口算的段位/出题/合格/升段是前后端共用的纯规则（src/math-logic.mjs），服务端只用判定那部分
+const { QUESTION_COUNT, PASS_COUNT, MAX_STAGE, STAGES, computeMathState, isQualified } = require('../src/math-logic.mjs');
 
 const router = express.Router();
 const AVATARS = ['panda', 'rabbit', 'fox', 'tiger', 'owl', 'chick', 'frog', 'lion'];
@@ -298,6 +300,89 @@ router.post('/chain/complete', requireKid, (req, res) => {
   });
 });
 
+// —— 六期：口算闪卡（练习场：不写 learned / daily / star_events，不给星星、不算打卡）——
+
+function mathRows(kidId) {
+  return db.prepare('SELECT id, stage, correct, completed FROM math_plays WHERE kid_id = ? ORDER BY id').all(kidId);
+}
+
+// 每段最佳用时：只认合格局（乱点 8 秒不算纪录）
+function mathBest(kidId) {
+  const best = {};
+  for (const r of db.prepare(
+    'SELECT stage, MIN(seconds) AS s FROM math_plays WHERE kid_id = ? AND completed = 1 AND correct >= ? GROUP BY stage'
+  ).all(kidId, PASS_COUNT)) best[r.stage] = r.s;
+  return best;
+}
+
+router.post('/math/start', requireKid, (req, res) => {
+  const stage = Number((req.body || {}).stage);
+  if (!Number.isInteger(stage) || stage < 1 || stage > MAX_STAGE) return res.status(400).json({ error: '段位不对' });
+  const { maxStage } = computeMathState(mathRows(req.kidId));
+  if (stage > maxStage) return res.status(403).json({ error: '先在上一段位连赢三局，解锁这一段' });
+  const r = db.prepare('INSERT INTO math_plays (kid_id, date, stage, created_at) VALUES (?, ?, ?, ?)')
+    .run(req.kidId, localDate(), stage, now());
+  res.json({ playId: Number(r.lastInsertRowid), stage, questionCount: QUESTION_COUNT });
+});
+
+router.post('/math/finish', requireKid, (req, res) => {
+  const body = req.body || {};
+  const row = db.prepare('SELECT * FROM math_plays WHERE id = ? AND kid_id = ?').get(Number(body.playId), req.kidId);
+  if (!row) return res.status(400).json({ error: '没有这一局' });
+  if (row.completed) return res.status(400).json({ error: '这一局已经记过了' });
+  const c = Number(body.correct);
+  const s = Number(body.seconds);
+  if (!Number.isInteger(c) || c < 0 || c > QUESTION_COUNT) return res.status(400).json({ error: '答对题数不对' });
+  if (!Number.isFinite(s) || s <= 0 || s > 3600) return res.status(400).json({ error: '用时不合法' });
+
+  const prevBest = mathBest(req.kidId)[row.stage];
+  const before = computeMathState(mathRows(req.kidId));
+  db.prepare('UPDATE math_plays SET questions = ?, correct = ?, seconds = ?, completed = 1, completed_at = ? WHERE id = ?')
+    .run(QUESTION_COUNT, c, s, now(), row.id);
+  const after = computeMathState(mathRows(req.kidId));
+
+  const qualified = isQualified(c);
+  const progress = buildProgress(req.kidId);
+  const newBadges = grantNewBadges(req.kidId, progress.stats).map((b) => b.id);
+  res.json({
+    ok: true,
+    correct: c,
+    qualified,
+    seconds: s,
+    isRecord: qualified && (prevBest === undefined || s < prevBest),
+    best: mathBest(req.kidId)[row.stage] ?? null,
+    promoted: after.maxStage > before.maxStage,
+    maxStage: after.maxStage,
+    streak: after.streak,
+    totalPlays: progress.mathPlayCount,
+    newBadges,
+  });
+});
+
+// 半途退出也留痕：不算局数/徽章/周报，只用于完赛率（ADR 0008）
+router.post('/math/abandon', requireKid, (req, res) => {
+  const body = req.body || {};
+  const row = db.prepare('SELECT * FROM math_plays WHERE id = ? AND kid_id = ?').get(Number(body.playId), req.kidId);
+  if (!row || row.completed) return res.json({ ok: true });
+  const attempted = Math.max(0, Math.min(QUESTION_COUNT, Number(body.attempted) | 0));
+  const c = Math.max(0, Math.min(QUESTION_COUNT, Number(body.correct) | 0));
+  db.prepare('UPDATE math_plays SET questions = ?, correct = ? WHERE id = ?').run(attempted, c, row.id);
+  res.json({ ok: true });
+});
+
+router.get('/math/progress', requireKid, (req, res) => {
+  const { maxStage, streak } = computeMathState(mathRows(req.kidId));
+  const best = mathBest(req.kidId);
+  res.json({
+    maxStage,
+    streak,
+    stages: STAGES.map((s) => ({ ...s, locked: s.id > maxStage, best: best[s.id] ?? null })),
+    totalPlays: db.prepare('SELECT COUNT(*) AS n FROM math_plays WHERE kid_id = ? AND completed = 1').get(req.kidId).n,
+    todayPlays: db.prepare('SELECT COUNT(*) AS n FROM math_plays WHERE kid_id = ? AND completed = 1 AND date = ?')
+      .get(req.kidId, localDate()).n,
+  });
+});
+
 // ---------- 装扮 ----------
 
 router.get('/outfits', requireKid, (req, res) => {
@@ -372,6 +457,11 @@ router.get('/parent/overview', requireParent, (req, res) => {
       SELECT COUNT(*) AS plays, COALESCE(MAX(length), 0) AS maxLength
       FROM chain_plays WHERE kid_id = ? AND date >= ?
     `).get(k.id, monday);
+    const weekMath = db.prepare(`
+      SELECT COUNT(*) AS plays FROM math_plays WHERE kid_id = ? AND completed = 1 AND date >= ?
+    `).get(k.id, monday);
+    const mathState = computeMathState(mathRows(k.id));
+    const mathBests = mathBest(k.id);
     return {
       id: k.id, name: k.name, avatar: k.avatar, equipped: equippedOf(k.id),
       boardCounts: p.boardCounts, totalStars: p.totalStars,
@@ -380,6 +470,8 @@ router.get('/parent/overview', requireParent, (req, res) => {
       week: {
         ...week, byBoard,
         chainPlays: weekChain.plays, chainMaxLength: weekChain.maxLength,
+        mathPlays: weekMath.plays, mathMaxStage: mathState.maxStage,
+        mathBestSeconds: mathBests[mathState.maxStage] ?? null,
       },
       recent: recent.map((r) => ({ idiomId: r.idiom_id, learnedAt: r.learned_at })),
     };
@@ -433,11 +525,11 @@ router.put('/parent/pin', requireParent, (req, res) => {
 // 备份：全量 JSON 导出（不含会话）
 router.get('/parent/export', requireParent, (req, res) => {
   const dump = {};
-  for (const t of ['parents', 'kids', 'learned', 'daily', 'daily_board', 'badges', 'star_events', 'outfits', 'chain_plays']) {
+  for (const t of ['parents', 'kids', 'learned', 'daily', 'daily_board', 'badges', 'star_events', 'outfits', 'chain_plays', 'math_plays']) {
     dump[t] = db.prepare(`SELECT * FROM ${t}`).all();
   }
   res.setHeader('Content-Disposition', `attachment; filename="chengyu-backup-${localDate()}.json"`);
-  res.json({ app: '成语学习乐园', version: 5, exportedAt: now(), data: dump });
+  res.json({ app: '成语学习乐园', version: 6, exportedAt: now(), data: dump });
 });
 
 // 恢复：上传同一格式的 JSON，清空后原样写回（保留当前家长会话）
@@ -461,7 +553,7 @@ router.post('/parent/restore', requireParent, async (req, res) => {
 
   db.exec('BEGIN');
   try {
-    for (const t of ['learned', 'daily', 'daily_board', 'badges', 'star_events', 'outfits', 'chain_plays', 'kids', 'parents', 'sessions']) {
+    for (const t of ['learned', 'daily', 'daily_board', 'badges', 'star_events', 'outfits', 'chain_plays', 'math_plays', 'kids', 'parents', 'sessions']) {
       db.exec(`DELETE FROM ${t}`);
     }
     const put = (table, rows, cols) => {
@@ -478,8 +570,9 @@ router.post('/parent/restore', requireParent, async (req, res) => {
     put('badges', dump.badges, ['kid_id', 'badge_id', 'earned_at']);
     put('star_events', dump.star_events, ['id', 'kid_id', 'kind', 'delta', 'ref', 'created_at']);
     put('outfits', dump.outfits, ['kid_id', 'item_id', 'purchased_at']);
-    // 四期前的旧备份没有 chain_plays，按空表恢复
+    // 四期前的旧备份没有 chain_plays，按空表恢复；六期前的没有 math_plays
     put('chain_plays', dump.chain_plays, ['id', 'kid_id', 'date', 'mode', 'length', 'completed_at']);
+    put('math_plays', dump.math_plays, ['id', 'kid_id', 'date', 'stage', 'questions', 'correct', 'seconds', 'completed', 'created_at', 'completed_at']);
     if (current) {
       db.prepare('INSERT INTO sessions (token, kind, kid_id, created_at) VALUES (?, ?, ?, ?)')
         .run(current.token, current.kind, current.kid_id, current.created_at);
@@ -585,6 +678,8 @@ function buildProgress(kidId) {
   const chainStats = chainPlayStats(kidId, today);
   const chainPlayCount = chainStats.total;
   const chainDailyDone = chainStats.dailyDone > 0;
+  const math = computeMathState(mathRows(kidId));
+  const mathPlayCount = db.prepare('SELECT COUNT(*) AS n FROM math_plays WHERE kid_id = ? AND completed = 1').get(kidId).n;
 
   // 最近 14 天打卡日历
   const recent14 = [];
@@ -633,7 +728,9 @@ function buildProgress(kidId) {
     chainPlayCount,
     chainDailyDone,
     chainUnlocked: boardCounts.idiom > 0,
-    stats: { learnedCount: boardCounts.idiom, boardCounts, streak, groupCounts, groupTotals, chainPlayCount },
+    mathMaxStage: math.maxStage,
+    mathPlayCount,
+    stats: { learnedCount: boardCounts.idiom, boardCounts, streak, groupCounts, groupTotals, chainPlayCount, mathPlayCount },
   };
 }
 

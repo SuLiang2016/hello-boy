@@ -224,6 +224,28 @@ const j = (r) => r.json();
     dbc.close();
   }
 
+  // —— 六期：口算闪卡（练习场：不给星星、不算打卡；升段只看正确率，ADR 0008）——
+  p = await fetch(base + '/progress', { headers: H }).then(j);
+  const starsBeforeMath = p.totalStars;
+  let mr = await fetch(base + '/math/start', { method: 'POST', headers: H, body: JSON.stringify({ stage: 3 }) });
+  log('未解锁段位不能开局', mr.status === 403);
+  let last = null;
+  for (let i = 0; i < 3; i++) {
+    const st = await fetch(base + '/math/start', { method: 'POST', headers: H, body: JSON.stringify({ stage: 1 }) }).then(j);
+    last = await fetch(base + '/math/finish', { method: 'POST', headers: H, body: JSON.stringify({ playId: st.playId, correct: 19, seconds: 40 + i }) }).then(j);
+  }
+  log('连续 3 局合格升到段位 2', last.promoted === true && last.maxStage === 2 && last.qualified === true);
+  mr = await fetch(base + '/math/start', { method: 'POST', headers: H, body: JSON.stringify({ stage: 1 }) }).then(j);
+  const mf = await fetch(base + '/math/finish', { method: 'POST', headers: H, body: JSON.stringify({ playId: mr.playId, correct: 10, seconds: 30 }) }).then(j);
+  log('不合格局不算合格、不升段', mf.promoted === false && mf.qualified === false);
+  mr = await fetch(base + '/math/start', { method: 'POST', headers: H, body: JSON.stringify({ stage: 2 }) }).then(j);
+  await fetch(base + '/math/abandon', { method: 'POST', headers: H, body: JSON.stringify({ playId: mr.playId, attempted: 7, correct: 5 }) }).then(j);
+  p = await fetch(base + '/progress', { headers: H }).then(j);
+  log('口算不给星星、不算打卡，只记完赛局', p.totalStars === starsBeforeMath && p.mathPlayCount === 4 && p.mathMaxStage === 2);
+  const mprog = await fetch(base + '/math/progress', { headers: H }).then(j);
+  log('段位进度可读：已达段可选、高段上锁、最佳只认合格局', mprog.maxStage === 2 && mprog.stages[1].locked === false
+    && mprog.stages[4].locked === true && mprog.stages[0].best != null);
+
   r = await fetch(base + '/login/parent', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: '123456' }),
   }).then(j);
@@ -234,10 +256,13 @@ const j = (r) => r.json();
   log('周报按板块给出成语/古诗/识字', kidOv.boardCounts?.poem >= 1 && kidOv.boardCounts?.shizi >= 1 &&
     kidOv.week.byBoard.poem.newLearned >= 1 && kidOv.week.byBoard.shizi.newLearned >= 2);
   log('家长周报含接龙局数与最长链', kidOv.week.chainPlays >= 1 && kidOv.week.chainMaxLength >= 6);
+  log('家长周报含口算局数与段位', kidOv.week.mathPlays >= 3 && kidOv.week.mathMaxStage >= 2);
 
   const exp = await fetch(base + '/parent/export', { headers: PH }).then(j);
-  log('备份版本 5 含接龙记录与识字进度', exp.version === 5 &&
+  log('备份版本 6 含接龙、识字与口算记录', exp.version === 6 &&
     Array.isArray(exp.data.chain_plays) && exp.data.chain_plays.length >= 1 &&
+    Array.isArray(exp.data.math_plays) && exp.data.math_plays.length >= 5 &&
+    exp.data.math_plays.some((r) => r.completed === 0 && r.questions === 7) &&
     exp.data.learned.some((r) => r.board === 'shizi'));
 
   const res2 = await fetch(base + '/parent/overview', { headers: H });

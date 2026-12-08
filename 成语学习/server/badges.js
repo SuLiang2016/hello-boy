@@ -34,6 +34,10 @@ const BADGES = [
   { id: 'group-yicuo', name: '易错大师', hint: '学完「易错字」篇章', kind: 'group', group: 'yicuo' },
   // 四期：接龙
   { id: 'chain-10', name: '接龙高手', hint: '完成 10 局接龙', kind: 'chain', threshold: 10 },
+  // 六期：口算闪卡（只数完赛局；升段在界面上已有强反馈，不发徽章）
+  { id: 'math-10', name: '口算小学徒', hint: '完成 10 局口算', kind: 'math', threshold: 10 },
+  { id: 'math-50', name: '口算小快手', hint: '完成 50 局口算', kind: 'math', threshold: 50 },
+  { id: 'math-100', name: '口算大王', hint: '完成 100 局口算', kind: 'math', threshold: 100 },
 ];
 
 // 计算连续打卡天数：从今天（或昨天）往前数连续有学习动作（新学或复习）的天数
@@ -75,6 +79,7 @@ function grantNewBadges(kidId, stats) {
       (b.kind === 'learn' && (stats.boardCounts?.[b.board] || 0) >= b.threshold) ||
       (b.kind === 'streak' && stats.streak >= b.threshold) ||
       (b.kind === 'chain' && (stats.chainPlayCount || 0) >= b.threshold) ||
+      (b.kind === 'math' && (stats.mathPlayCount || 0) >= b.threshold) ||
       // 篇章徽章：篇章必须有内容（总数>0）且全部学会，防止空篇章 0>=0 误发
       (b.kind === 'group' && (stats.groupTotals[b.group] || 0) > 0 &&
         (stats.groupCounts[b.group] || 0) >= stats.groupTotals[b.group]);

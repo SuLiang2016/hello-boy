@@ -78,6 +78,10 @@ export const BADGES = [
   { id: 'group-tongyin', name: '同音大师', hint: '学完「同音字」', color: '#5E8C61' },
   { id: 'group-yicuo', name: '易错大师', hint: '学完「易错字」', color: '#A67AB5' },
   { id: 'chain-10', name: '接龙高手', hint: '完成 10 局接龙', color: '#A67AB5' },
+  // 六期：口算闪卡（与服务端 badges.js 同步）
+  { id: 'math-10', name: '口算小学徒', hint: '完成 10 局口算', color: '#4A7FB5' },
+  { id: 'math-50', name: '口算小快手', hint: '完成 50 局口算', color: '#4A7FB5' },
+  { id: 'math-100', name: '口算大王', hint: '完成 100 局口算', color: '#4A7FB5' },
 ]
 
 export const AVATARS = ['panda', 'rabbit', 'fox', 'tiger', 'owl', 'chick', 'frog', 'lion']

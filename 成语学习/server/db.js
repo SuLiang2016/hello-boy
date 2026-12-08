@@ -106,6 +106,22 @@ CREATE TABLE IF NOT EXISTS chain_plays (
 CREATE INDEX IF NOT EXISTS idx_chain_plays_kid_date ON chain_plays (kid_id, date);
 -- 每日链每个孩子每天只记一局；自由练习可反复记录
 CREATE UNIQUE INDEX IF NOT EXISTS idx_chain_plays_daily_once ON chain_plays (kid_id, date) WHERE mode = 'daily';
+
+-- 六期口算闪卡：一局一行，开局即写（completed=0），完成时更新。
+-- 未完成的局不算局数/徽章/周报，只用于完赛率（ADR 0008）
+CREATE TABLE IF NOT EXISTS math_plays (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kid_id INTEGER NOT NULL,
+  date TEXT NOT NULL,            -- 本地日期 YYYY-MM-DD
+  stage INTEGER NOT NULL,        -- 段位 1-5
+  questions INTEGER NOT NULL DEFAULT 20,  -- 完成的局固定 20；半途退出的存实际答到的题数
+  correct INTEGER,               -- 完成或退出时写
+  seconds REAL,                  -- 完成时写
+  completed INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  completed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_math_plays_kid_date ON math_plays (kid_id, date);
 `);
 
 // 一期数据库的平滑迁移：补列、按存量补记星星流水（仅一次）

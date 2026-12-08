@@ -21,6 +21,7 @@ export const router = createRouter({
     { path: '/shizi/i/:id', name: 'shizi-learn', component: () => import('./views/LearnView.vue'), meta: { board: 'shizi' } },
     { path: '/shizi/i/:id/quiz', name: 'shizi-quiz', component: () => import('./views/QuizView.vue'), meta: { board: 'shizi' } },
     { path: '/chain', name: 'chain', component: () => import('./views/ChainView.vue') },
+    { path: '/math', name: 'math', component: () => import('./views/MathView.vue') },
     { path: '/stars', name: 'stars', component: () => import('./views/ProgressView.vue') },
     { path: '/review', name: 'review', component: () => import('./views/ReviewView.vue') },
     { path: '/dressup', name: 'dressup', component: () => import('./views/DressupView.vue') },

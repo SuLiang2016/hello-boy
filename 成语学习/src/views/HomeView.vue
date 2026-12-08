@@ -154,6 +154,14 @@ function openChain() {
           </div>
         </div>
 
+        <!-- 六期：口算闪卡（练习场，与板块卡片并列；板块区放不下就自然换行滚动） -->
+        <div class="card board-card" style="border-color: #4A7FB5; background: linear-gradient(180deg, #fff 0%, #EAF3FB 100%)" @click="router.push({ name: 'math' })">
+          <div style="font-size: 42px; line-height: 1">⚡</div>
+          <h2 style="margin: 8px 0 2px">口算闪卡</h2>
+          <p style="color: var(--muted); margin: 0 0 10px">练速度 · 冲段位</p>
+          <b style="font-size: 17px">已到段位 {{ session.progress?.mathMaxStage ?? 1 }} · 完赛 {{ session.progress?.mathPlayCount ?? 0 }} 局</b>
+        </div>
+
         <div class="card board-card small-card" style="border-color: #E8604C" @click="router.push({ name: 'dressup' })">
           <div style="display: flex; justify-content: center"><Avatar :kind="session.kid?.avatar || 'panda'" :equipped="equipped" :size="46" /></div>
           <b>装扮间</b>

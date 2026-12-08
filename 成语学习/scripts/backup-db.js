@@ -12,7 +12,7 @@ const DATA_DIR = process.env.CYLY_DATA_DIR || path.join(__dirname, '..', 'data')
 const BACKUP_DIR = path.join(DATA_DIR, 'backup');
 const src = path.join(DATA_DIR, 'app.db');
 
-const TABLES = ['parents', 'kids', 'learned', 'daily', 'daily_board', 'badges', 'star_events', 'outfits', 'chain_plays', 'sessions'];
+const TABLES = ['parents', 'kids', 'learned', 'daily', 'daily_board', 'badges', 'star_events', 'outfits', 'chain_plays', 'math_plays', 'sessions'];
 
 function countsOf(dbPath) {
   const db = new DatabaseSync(dbPath, { readOnly: true });
