@@ -23,9 +23,10 @@ const SHARED = ['board', 'groupsKey', 'itemsKey', 'unit', 'title'];
 const SERVER_ONLY = ['dir', 'groupsFile'];
 const CLIENT_ONLY = ['name', 'again', 'routes', 'icon', 'color', 'bg', 'desc'];
 
-test('板块注册表前后端两份的 board 顺序一致', () => {
+test('板块注册表前后端两份的 board 顺序一致、无重复', () => {
   assert.deepEqual(CLIENT_BOARDS.map((b) => b.board), SERVER_BOARDS.map((b) => b.board));
-  assert.deepEqual(SERVER_BOARDS.map((b) => b.board), ['idiom', 'poem', 'shizi', 'kk']);
+  const ids = SERVER_BOARDS.map((b) => b.board);
+  assert.equal(new Set(ids).size, ids.length, '板块 id 重复');
 });
 
 test('徽章注册表前后端同源（catalog 单一来源）且自身合法', () => {

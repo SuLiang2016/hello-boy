@@ -11,8 +11,6 @@ const session = useSession()
 const content = useContent()
 
 const board = computed(() => route.meta.board || 'idiom')
-const isPoem = computed(() => board.value === 'poem')
-const isShizi = computed(() => board.value === 'shizi')
 const group = computed(() => content.groupOf(route.params.group))
 const items = computed(() => content.ofGroup(route.params.group))
 const backName = computed(() => content.routeName('groups', board.value))
@@ -48,8 +46,9 @@ const learnName = computed(() => content.routeName('learn', board.value))
         <div style="flex: 1; min-width: 0">
           <b style="font-size: 22px">{{ content.titleOf(it) }}</b>
           <div style="color: var(--muted); font-size: 15px">{{ content.metaOf(it) }}</div>
-          <div v-if="isPoem" style="color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ it.lines?.[0] }}{{ it.lines?.[1] }}</div>
-          <div v-else-if="isShizi" style="color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ it.tip }}</div>
+          <!-- 第三行摘要按数据形状走：古诗给前两句、识字给区分口诀，其他板块没有第三行 -->
+          <div v-if="it.lines?.length" style="color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ it.lines[0] }}{{ it.lines[1] }}</div>
+          <div v-else-if="it.tip" style="color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ it.tip }}</div>
         </div>
         <div style="display: flex; gap: 2px; flex: none; align-items: center">
           <Icon v-if="session.isRemembered(it.id)" name="crown" :size="20" style="color: #C79213" />

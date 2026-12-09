@@ -19,8 +19,9 @@ function readings(ch) {
 
 // ---------- 板块注册表 ----------
 
-test('板块注册表有成语、古诗、识字三块，识字量词是「张」', () => {
-  assert.deepEqual(BOARDS.map((b) => b.board), ['idiom', 'poem', 'shizi', 'kk']);
+test('板块注册表里有这三个板块，量词各是「个 / 首 / 张」（板块顺序由注册表一致性测试把关）', () => {
+  // 这里不再写死板块数组：加板块时不用回来改这一行
+  for (const b of ['idiom', 'poem', 'shizi']) assert.ok(boardOf(b), `缺板块 ${b}`);
   assert.equal(boardOf('shizi').unit, '张');
   assert.equal(boardOf('idiom').unit, '个');
   assert.equal(boardOf('poem').unit, '首');
