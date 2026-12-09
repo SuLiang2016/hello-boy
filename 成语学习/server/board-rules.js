@@ -4,6 +4,7 @@ const BOARDS = [
   { board: 'idiom', dir: 'idioms', groupsFile: 'groups.json', groupsKey: 'groups', itemsKey: 'idioms', unit: '个', title: '成语篇章' },
   { board: 'poem', dir: 'poems', groupsFile: 'poem-groups.json', groupsKey: 'poemGroups', itemsKey: 'poems', unit: '首', title: '古诗篇章' },
   { board: 'shizi', dir: 'shizi', groupsFile: 'shizi-groups.json', groupsKey: 'shiziGroups', itemsKey: 'shiziItems', unit: '张', title: '识字篇章' },
+  { board: 'kk', dir: 'koujue', groupsFile: 'kk-groups.json', groupsKey: 'kkGroups', itemsKey: 'kkItems', unit: '句', title: '口诀篇章' },
 ];
 
 // 每日新学上限：全平台合计最多 4 条，个别板块可以更严（识字 3）。
@@ -12,7 +13,7 @@ const BOARDS = [
 const GLOBAL_DAILY_CAP = 4;
 const DAILY_CAPS = { shizi: 3 };
 
-// 每日复习上限：三个板块共用一条队列，超出的顺延到第二天（到期最久的先做，天然就是顺延）
+// 每日复习上限：各板块共用一条队列，超出的顺延到第二天（到期最久的先做，天然就是顺延）
 const REVIEW_DAILY_LIMIT = 20;
 
 function boardOf(board) {

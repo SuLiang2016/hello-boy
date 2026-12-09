@@ -1,0 +1,237 @@
+[
+  {
+    "id": "kk-1-5",
+    "group": "kk5",
+    "a": 1,
+    "b": 5,
+    "ji": 5,
+    "sentence": "一五得五",
+    "formula": "1 × 5 = 5",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "1 × 5 = ?",
+        "options": [
+          15,
+          5,
+          25,
+          10
+        ],
+        "answer": 1,
+        "explain": "一五得五，1 × 5 = 5"
+      },
+      {
+        "type": "fill",
+        "question": "一五（　）",
+        "options": [
+          "十五",
+          "一十",
+          "得五",
+          "二十五"
+        ],
+        "answer": 2,
+        "explain": "一五得五——口诀后面接「得五」"
+      },
+      {
+        "type": "formula",
+        "question": "「一五得五」说的是哪个算式？",
+        "options": [
+          "3 × 5 = 15",
+          "1 × 5 = 5",
+          "5 × 5 = 25",
+          "2 × 5 = 10"
+        ],
+        "answer": 1,
+        "explain": "一五得五，就是 1 × 5 = 5"
+      }
+    ]
+  },
+  {
+    "id": "kk-2-5",
+    "group": "kk5",
+    "a": 2,
+    "b": 5,
+    "ji": 10,
+    "sentence": "二五一十",
+    "formula": "2 × 5 = 10",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "2 × 5 = ?",
+        "options": [
+          15,
+          20,
+          25,
+          10
+        ],
+        "answer": 3,
+        "explain": "二五一十，2 × 5 = 10"
+      },
+      {
+        "type": "fill",
+        "question": "二五（　）",
+        "options": [
+          "得五",
+          "一十",
+          "二十五",
+          "二十"
+        ],
+        "answer": 1,
+        "explain": "二五一十——口诀后面接「一十」"
+      },
+      {
+        "type": "sentence",
+        "question": "2 × 5 的口诀是哪一句？",
+        "options": [
+          "三五十五",
+          "四五二十",
+          "二五一十",
+          "一五得五"
+        ],
+        "answer": 2,
+        "explain": "2 × 5 = 10，二五一十"
+      }
+    ]
+  },
+  {
+    "id": "kk-3-5",
+    "group": "kk5",
+    "a": 3,
+    "b": 5,
+    "ji": 15,
+    "sentence": "三五十五",
+    "formula": "3 × 5 = 15",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "3 × 5 = ?",
+        "options": [
+          15,
+          5,
+          10,
+          20
+        ],
+        "answer": 0,
+        "explain": "三五十五，3 × 5 = 15"
+      },
+      {
+        "type": "fill",
+        "question": "三五（　）",
+        "options": [
+          "一十",
+          "二十",
+          "十五",
+          "得五"
+        ],
+        "answer": 2,
+        "explain": "三五十五——口诀后面接「十五」"
+      },
+      {
+        "type": "formula",
+        "question": "「三五十五」说的是哪个算式？",
+        "options": [
+          "2 × 5 = 10",
+          "3 × 5 = 15",
+          "5 × 5 = 25",
+          "1 × 5 = 5"
+        ],
+        "answer": 1,
+        "explain": "三五十五，就是 3 × 5 = 15"
+      }
+    ]
+  },
+  {
+    "id": "kk-4-5",
+    "group": "kk5",
+    "a": 4,
+    "b": 5,
+    "ji": 20,
+    "sentence": "四五二十",
+    "formula": "4 × 5 = 20",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "4 × 5 = ?",
+        "options": [
+          25,
+          5,
+          20,
+          15
+        ],
+        "answer": 2,
+        "explain": "四五二十，4 × 5 = 20"
+      },
+      {
+        "type": "fill",
+        "question": "四五（　）",
+        "options": [
+          "得五",
+          "二十",
+          "二十五",
+          "十五"
+        ],
+        "answer": 1,
+        "explain": "四五二十——口诀后面接「二十」"
+      },
+      {
+        "type": "sentence",
+        "question": "4 × 5 的口诀是哪一句？",
+        "options": [
+          "二五一十",
+          "三五十五",
+          "四五二十",
+          "一五得五"
+        ],
+        "answer": 2,
+        "explain": "4 × 5 = 20，四五二十"
+      }
+    ]
+  },
+  {
+    "id": "kk-5-5",
+    "group": "kk5",
+    "a": 5,
+    "b": 5,
+    "ji": 25,
+    "sentence": "五五二十五",
+    "formula": "5 × 5 = 25",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "5 × 5 = ?",
+        "options": [
+          10,
+          25,
+          5,
+          15
+        ],
+        "answer": 1,
+        "explain": "五五二十五，5 × 5 = 25"
+      },
+      {
+        "type": "fill",
+        "question": "五五（　）",
+        "options": [
+          "一十",
+          "十五",
+          "二十五",
+          "得五"
+        ],
+        "answer": 2,
+        "explain": "五五二十五——口诀后面接「二十五」"
+      },
+      {
+        "type": "formula",
+        "question": "「五五二十五」说的是哪个算式？",
+        "options": [
+          "5 × 5 = 25",
+          "1 × 5 = 5",
+          "4 × 5 = 20",
+          "2 × 5 = 10"
+        ],
+        "answer": 0,
+        "explain": "五五二十五，就是 5 × 5 = 25"
+      }
+    ]
+  }
+]

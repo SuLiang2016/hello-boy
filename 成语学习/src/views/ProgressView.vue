@@ -24,7 +24,7 @@ const earned = (id) => session.progress?.badges?.includes(id)
 const weekday = (dateStr) => '日一二三四五六'[new Date(dateStr + 'T00:00:00').getDay()]
 const boardLearned = (board) => session.progress?.boardCounts?.[board] || 0
 // 图标跟首页的板块身份保持一致（🏮 成语 / 📜 古诗 / ✏️ 识字），孩子在同一排里认同一个符号
-const BOARD_STATS = { idiom: ['🏮', '#F5B841'], poem: ['📜', '#6FA8DC'], shizi: ['✏️', '#5E8C61'] }
+// 板块图标与色块来自 catalog 的板块定义（ADR 0005），新板块不用再往这里塞表
 </script>
 
 <template>
@@ -45,7 +45,7 @@ const BOARD_STATS = { idiom: ['🏮', '#F5B841'], poem: ['📜', '#6FA8DC'], shi
         <div style="color: var(--muted); font-size: 14px">星星钱包</div>
       </div>
       <div v-for="b in BOARDS" :key="b.board" class="card" style="text-align: center; padding: 16px 8px">
-        <div style="font-size: 28px; line-height: 30px">{{ BOARD_STATS[b.board]?.[0] || '📚' }}</div>
+        <div style="font-size: 28px; line-height: 30px">{{ b.icon || '📚' }}</div>
         <div style="font-size: 28px; font-weight: 800">{{ boardLearned(b.board) }}</div>
         <div style="color: var(--muted); font-size: 14px">学会的{{ b.name }}</div>
       </div>

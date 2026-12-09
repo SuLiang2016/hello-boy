@@ -1,0 +1,425 @@
+[
+  {
+    "id": "kk-1-9",
+    "group": "kk9",
+    "a": 1,
+    "b": 9,
+    "ji": 9,
+    "sentence": "一九得九",
+    "formula": "1 × 9 = 9",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "1 × 9 = ?",
+        "options": [
+          72,
+          54,
+          9,
+          81
+        ],
+        "answer": 2,
+        "explain": "一九得九，1 × 9 = 9"
+      },
+      {
+        "type": "fill",
+        "question": "一九（　）",
+        "options": [
+          "五十四",
+          "得九",
+          "六十三",
+          "八十一"
+        ],
+        "answer": 1,
+        "explain": "一九得九——口诀后面接「得九」"
+      },
+      {
+        "type": "formula",
+        "question": "「一九得九」说的是哪个算式？",
+        "options": [
+          "1 × 9 = 9",
+          "3 × 9 = 27",
+          "9 × 9 = 81",
+          "7 × 9 = 63"
+        ],
+        "answer": 0,
+        "explain": "一九得九，就是 1 × 9 = 9"
+      }
+    ]
+  },
+  {
+    "id": "kk-2-9",
+    "group": "kk9",
+    "a": 2,
+    "b": 9,
+    "ji": 18,
+    "sentence": "二九十八",
+    "formula": "2 × 9 = 18",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "2 × 9 = ?",
+        "options": [
+          54,
+          18,
+          36,
+          63
+        ],
+        "answer": 1,
+        "explain": "二九十八，2 × 9 = 18"
+      },
+      {
+        "type": "fill",
+        "question": "二九（　）",
+        "options": [
+          "三十六",
+          "六十三",
+          "八十一",
+          "十八"
+        ],
+        "answer": 3,
+        "explain": "二九十八——口诀后面接「十八」"
+      },
+      {
+        "type": "sentence",
+        "question": "2 × 9 的口诀是哪一句？",
+        "options": [
+          "九九八十一",
+          "二九十八",
+          "一九得九",
+          "七九六十三"
+        ],
+        "answer": 1,
+        "explain": "2 × 9 = 18，二九十八"
+      }
+    ]
+  },
+  {
+    "id": "kk-3-9",
+    "group": "kk9",
+    "a": 3,
+    "b": 9,
+    "ji": 27,
+    "sentence": "三九二十七",
+    "formula": "3 × 9 = 27",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "3 × 9 = ?",
+        "options": [
+          36,
+          9,
+          27,
+          54
+        ],
+        "answer": 2,
+        "explain": "三九二十七，3 × 9 = 27"
+      },
+      {
+        "type": "fill",
+        "question": "三九（　）",
+        "options": [
+          "八十一",
+          "二十七",
+          "四十五",
+          "六十三"
+        ],
+        "answer": 1,
+        "explain": "三九二十七——口诀后面接「二十七」"
+      },
+      {
+        "type": "formula",
+        "question": "「三九二十七」说的是哪个算式？",
+        "options": [
+          "3 × 9 = 27",
+          "2 × 9 = 18",
+          "5 × 9 = 45",
+          "1 × 9 = 9"
+        ],
+        "answer": 0,
+        "explain": "三九二十七，就是 3 × 9 = 27"
+      }
+    ]
+  },
+  {
+    "id": "kk-4-9",
+    "group": "kk9",
+    "a": 4,
+    "b": 9,
+    "ji": 36,
+    "sentence": "四九三十六",
+    "formula": "4 × 9 = 36",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "4 × 9 = ?",
+        "options": [
+          63,
+          18,
+          72,
+          36
+        ],
+        "answer": 3,
+        "explain": "四九三十六，4 × 9 = 36"
+      },
+      {
+        "type": "fill",
+        "question": "四九（　）",
+        "options": [
+          "二十七",
+          "六十三",
+          "十八",
+          "三十六"
+        ],
+        "answer": 3,
+        "explain": "四九三十六——口诀后面接「三十六」"
+      },
+      {
+        "type": "sentence",
+        "question": "4 × 9 的口诀是哪一句？",
+        "options": [
+          "七九六十三",
+          "四九三十六",
+          "二九十八",
+          "五九四十五"
+        ],
+        "answer": 1,
+        "explain": "4 × 9 = 36，四九三十六"
+      }
+    ]
+  },
+  {
+    "id": "kk-5-9",
+    "group": "kk9",
+    "a": 5,
+    "b": 9,
+    "ji": 45,
+    "sentence": "五九四十五",
+    "formula": "5 × 9 = 45",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "5 × 9 = ?",
+        "options": [
+          27,
+          72,
+          45,
+          9
+        ],
+        "answer": 2,
+        "explain": "五九四十五，5 × 9 = 45"
+      },
+      {
+        "type": "fill",
+        "question": "五九（　）",
+        "options": [
+          "十八",
+          "四十五",
+          "得九",
+          "八十一"
+        ],
+        "answer": 1,
+        "explain": "五九四十五——口诀后面接「四十五」"
+      },
+      {
+        "type": "formula",
+        "question": "「五九四十五」说的是哪个算式？",
+        "options": [
+          "9 × 9 = 81",
+          "5 × 9 = 45",
+          "7 × 9 = 63",
+          "6 × 9 = 54"
+        ],
+        "answer": 1,
+        "explain": "五九四十五，就是 5 × 9 = 45"
+      }
+    ]
+  },
+  {
+    "id": "kk-6-9",
+    "group": "kk9",
+    "a": 6,
+    "b": 9,
+    "ji": 54,
+    "sentence": "六九五十四",
+    "formula": "6 × 9 = 54",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "6 × 9 = ?",
+        "options": [
+          63,
+          18,
+          72,
+          54
+        ],
+        "answer": 3,
+        "explain": "六九五十四，6 × 9 = 54"
+      },
+      {
+        "type": "fill",
+        "question": "六九（　）",
+        "options": [
+          "七十二",
+          "八十一",
+          "三十六",
+          "五十四"
+        ],
+        "answer": 3,
+        "explain": "六九五十四——口诀后面接「五十四」"
+      },
+      {
+        "type": "sentence",
+        "question": "6 × 9 的口诀是哪一句？",
+        "options": [
+          "六九五十四",
+          "七九六十三",
+          "八九七十二",
+          "一九得九"
+        ],
+        "answer": 0,
+        "explain": "6 × 9 = 54，六九五十四"
+      }
+    ]
+  },
+  {
+    "id": "kk-7-9",
+    "group": "kk9",
+    "a": 7,
+    "b": 9,
+    "ji": 63,
+    "sentence": "七九六十三",
+    "formula": "7 × 9 = 63",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "7 × 9 = ?",
+        "options": [
+          72,
+          81,
+          63,
+          36
+        ],
+        "answer": 2,
+        "explain": "七九六十三，7 × 9 = 63"
+      },
+      {
+        "type": "fill",
+        "question": "七九（　）",
+        "options": [
+          "六十三",
+          "八十一",
+          "七十二",
+          "十八"
+        ],
+        "answer": 0,
+        "explain": "七九六十三——口诀后面接「六十三」"
+      },
+      {
+        "type": "formula",
+        "question": "「七九六十三」说的是哪个算式？",
+        "options": [
+          "6 × 9 = 54",
+          "7 × 9 = 63",
+          "9 × 9 = 81",
+          "1 × 9 = 9"
+        ],
+        "answer": 1,
+        "explain": "七九六十三，就是 7 × 9 = 63"
+      }
+    ]
+  },
+  {
+    "id": "kk-8-9",
+    "group": "kk9",
+    "a": 8,
+    "b": 9,
+    "ji": 72,
+    "sentence": "八九七十二",
+    "formula": "8 × 9 = 72",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "8 × 9 = ?",
+        "options": [
+          45,
+          81,
+          9,
+          72
+        ],
+        "answer": 3,
+        "explain": "八九七十二，8 × 9 = 72"
+      },
+      {
+        "type": "fill",
+        "question": "八九（　）",
+        "options": [
+          "二十七",
+          "四十五",
+          "三十六",
+          "七十二"
+        ],
+        "answer": 3,
+        "explain": "八九七十二——口诀后面接「七十二」"
+      },
+      {
+        "type": "sentence",
+        "question": "8 × 9 的口诀是哪一句？",
+        "options": [
+          "八九七十二",
+          "二九十八",
+          "七九六十三",
+          "九九八十一"
+        ],
+        "answer": 0,
+        "explain": "8 × 9 = 72，八九七十二"
+      }
+    ]
+  },
+  {
+    "id": "kk-9-9",
+    "group": "kk9",
+    "a": 9,
+    "b": 9,
+    "ji": 81,
+    "sentence": "九九八十一",
+    "formula": "9 × 9 = 81",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "9 × 9 = ?",
+        "options": [
+          45,
+          36,
+          81,
+          72
+        ],
+        "answer": 2,
+        "explain": "九九八十一，9 × 9 = 81"
+      },
+      {
+        "type": "fill",
+        "question": "九九（　）",
+        "options": [
+          "八十一",
+          "六十三",
+          "四十五",
+          "七十二"
+        ],
+        "answer": 0,
+        "explain": "九九八十一——口诀后面接「八十一」"
+      },
+      {
+        "type": "formula",
+        "question": "「九九八十一」说的是哪个算式？",
+        "options": [
+          "2 × 9 = 18",
+          "9 × 9 = 81",
+          "1 × 9 = 9",
+          "4 × 9 = 36"
+        ],
+        "answer": 1,
+        "explain": "九九八十一，就是 9 × 9 = 81"
+      }
+    ]
+  }
+]

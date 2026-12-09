@@ -21,14 +21,8 @@ const hello = computed(() => {
   return '晚上好'
 })
 
-// 首页卡片的外观是每个板块各自的，不进注册表
-const HOME_STYLE = {
-  idiom: { icon: '🏮', color: '#F5B841', bg: 'linear-gradient(180deg, #fff 0%, #FFF3D6 100%)', desc: '故事 · 星星 · 徽章' },
-  poem: { icon: '📜', color: '#6FA8DC', bg: 'linear-gradient(180deg, #fff 0%, #EAF3FB 100%)', desc: '读诗 · 听故事 · 答三题' },
-  shizi: { icon: '✏️', color: '#5E8C61', bg: 'linear-gradient(180deg, #fff 0%, #EAF6EC 100%)', desc: '长得像的字 · 一字多音' },
-}
-
-const liveBoards = computed(() => BOARDS.filter((b) => HOME_STYLE[b.board] && content.groupsOf(b.board).length > 0))
+// 首页卡片的外观来自 catalog 的板块定义（ADR 0005：新板块不用再往各视图里塞一份样式表）
+const liveBoards = computed(() => BOARDS.filter((b) => b.icon && content.groupsOf(b.board).length > 0))
 const totalAll = computed(() => liveBoards.value.reduce((n, b) => n + content.totalOf(b.board), 0))
 const learnedTotal = computed(() =>
   liveBoards.value.reduce((n, b) => n + (session.progress?.boardCounts?.[b.board] || 0), 0)
@@ -63,7 +57,10 @@ const boardCards = computed(() => liveBoards.value.map((b) => ({
   route: b.routes.groups,
   learned: session.progress?.boardCounts?.[b.board] || 0,
   total: content.totalOf(b.board),
-  ...HOME_STYLE[b.board],
+  icon: b.icon,
+  color: b.color,
+  bg: b.bg,
+  desc: b.desc,
 })))
 
 // 「去学一个」：从各板块已解锁的篇章里找第一个还没学会的
@@ -114,7 +111,7 @@ function openChain() {
         <Icon :name="session.progress?.todayDone ? 'check' : 'star'" :size="40" :style="{ color: session.progress?.todayDone ? '#5E8C61' : '#F5B841' }" />
         <div style="flex: 1">
           <b style="font-size: 21px">{{ session.progress?.todayDone ? '今天已经打过卡啦，真棒！' : '今日目标：学会 1 个新内容' }}</b>
-          <div style="color: var(--muted); font-size: 16px">{{ session.progress?.todayDone ? '复习旧内容也算天天学习哦' : '一个成语、一首古诗或一组字都算，读完答对题就能拿到星星' }}</div>
+          <div style="color: var(--muted); font-size: 16px">{{ session.progress?.todayDone ? '复习旧内容也算天天学习哦' : '一个成语、一首古诗、一组字或一句口诀都算，读完答对题就能拿到星星' }}</div>
         </div>
         <button v-if="dueCount === 0 && !session.progress?.todayDone" class="btn green" @click="nextOne">去学</button>
       </div>

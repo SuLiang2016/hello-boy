@@ -20,7 +20,7 @@ function readings(ch) {
 // ---------- 板块注册表 ----------
 
 test('板块注册表有成语、古诗、识字三块，识字量词是「张」', () => {
-  assert.deepEqual(BOARDS.map((b) => b.board), ['idiom', 'poem', 'shizi']);
+  assert.deepEqual(BOARDS.map((b) => b.board), ['idiom', 'poem', 'shizi', 'kk']);
   assert.equal(boardOf('shizi').unit, '张');
   assert.equal(boardOf('idiom').unit, '个');
   assert.equal(boardOf('poem').unit, '首');

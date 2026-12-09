@@ -1,0 +1,284 @@
+[
+  {
+    "id": "kk-1-6",
+    "group": "kk6",
+    "a": 1,
+    "b": 6,
+    "ji": 6,
+    "sentence": "一六得六",
+    "formula": "1 × 6 = 6",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "1 × 6 = ?",
+        "options": [
+          6,
+          24,
+          36,
+          12
+        ],
+        "answer": 0,
+        "explain": "一六得六，1 × 6 = 6"
+      },
+      {
+        "type": "fill",
+        "question": "一六（　）",
+        "options": [
+          "二十四",
+          "三十六",
+          "得六",
+          "十八"
+        ],
+        "answer": 2,
+        "explain": "一六得六——口诀后面接「得六」"
+      },
+      {
+        "type": "sentence",
+        "question": "1 × 6 的口诀是哪一句？",
+        "options": [
+          "三六十八",
+          "五六三十",
+          "六六三十六",
+          "一六得六"
+        ],
+        "answer": 3,
+        "explain": "1 × 6 = 6，一六得六"
+      }
+    ]
+  },
+  {
+    "id": "kk-2-6",
+    "group": "kk6",
+    "a": 2,
+    "b": 6,
+    "ji": 12,
+    "sentence": "二六十二",
+    "formula": "2 × 6 = 12",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "2 × 6 = ?",
+        "options": [
+          18,
+          24,
+          30,
+          12
+        ],
+        "answer": 3,
+        "explain": "二六十二，2 × 6 = 12"
+      },
+      {
+        "type": "fill",
+        "question": "二六（　）",
+        "options": [
+          "得六",
+          "三十",
+          "二十四",
+          "十二"
+        ],
+        "answer": 3,
+        "explain": "二六十二——口诀后面接「十二」"
+      },
+      {
+        "type": "formula",
+        "question": "「二六十二」说的是哪个算式？",
+        "options": [
+          "3 × 6 = 18",
+          "6 × 6 = 36",
+          "4 × 6 = 24",
+          "2 × 6 = 12"
+        ],
+        "answer": 3,
+        "explain": "二六十二，就是 2 × 6 = 12"
+      }
+    ]
+  },
+  {
+    "id": "kk-3-6",
+    "group": "kk6",
+    "a": 3,
+    "b": 6,
+    "ji": 18,
+    "sentence": "三六十八",
+    "formula": "3 × 6 = 18",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "3 × 6 = ?",
+        "options": [
+          18,
+          24,
+          36,
+          6
+        ],
+        "answer": 0,
+        "explain": "三六十八，3 × 6 = 18"
+      },
+      {
+        "type": "fill",
+        "question": "三六（　）",
+        "options": [
+          "十二",
+          "三十六",
+          "十八",
+          "二十四"
+        ],
+        "answer": 2,
+        "explain": "三六十八——口诀后面接「十八」"
+      },
+      {
+        "type": "sentence",
+        "question": "3 × 6 的口诀是哪一句？",
+        "options": [
+          "五六三十",
+          "六六三十六",
+          "一六得六",
+          "三六十八"
+        ],
+        "answer": 3,
+        "explain": "3 × 6 = 18，三六十八"
+      }
+    ]
+  },
+  {
+    "id": "kk-4-6",
+    "group": "kk6",
+    "a": 4,
+    "b": 6,
+    "ji": 24,
+    "sentence": "四六二十四",
+    "formula": "4 × 6 = 24",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "4 × 6 = ?",
+        "options": [
+          18,
+          36,
+          30,
+          24
+        ],
+        "answer": 3,
+        "explain": "四六二十四，4 × 6 = 24"
+      },
+      {
+        "type": "fill",
+        "question": "四六（　）",
+        "options": [
+          "得六",
+          "十八",
+          "二十四",
+          "三十"
+        ],
+        "answer": 2,
+        "explain": "四六二十四——口诀后面接「二十四」"
+      },
+      {
+        "type": "formula",
+        "question": "「四六二十四」说的是哪个算式？",
+        "options": [
+          "2 × 6 = 12",
+          "3 × 6 = 18",
+          "6 × 6 = 36",
+          "4 × 6 = 24"
+        ],
+        "answer": 3,
+        "explain": "四六二十四，就是 4 × 6 = 24"
+      }
+    ]
+  },
+  {
+    "id": "kk-5-6",
+    "group": "kk6",
+    "a": 5,
+    "b": 6,
+    "ji": 30,
+    "sentence": "五六三十",
+    "formula": "5 × 6 = 30",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "5 × 6 = ?",
+        "options": [
+          36,
+          30,
+          18,
+          6
+        ],
+        "answer": 1,
+        "explain": "五六三十，5 × 6 = 30"
+      },
+      {
+        "type": "fill",
+        "question": "五六（　）",
+        "options": [
+          "十八",
+          "二十四",
+          "三十",
+          "十二"
+        ],
+        "answer": 2,
+        "explain": "五六三十——口诀后面接「三十」"
+      },
+      {
+        "type": "sentence",
+        "question": "5 × 6 的口诀是哪一句？",
+        "options": [
+          "六六三十六",
+          "五六三十",
+          "一六得六",
+          "四六二十四"
+        ],
+        "answer": 1,
+        "explain": "5 × 6 = 30，五六三十"
+      }
+    ]
+  },
+  {
+    "id": "kk-6-6",
+    "group": "kk6",
+    "a": 6,
+    "b": 6,
+    "ji": 36,
+    "sentence": "六六三十六",
+    "formula": "6 × 6 = 36",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "6 × 6 = ?",
+        "options": [
+          30,
+          18,
+          36,
+          24
+        ],
+        "answer": 2,
+        "explain": "六六三十六，6 × 6 = 36"
+      },
+      {
+        "type": "fill",
+        "question": "六六（　）",
+        "options": [
+          "得六",
+          "十八",
+          "三十六",
+          "二十四"
+        ],
+        "answer": 2,
+        "explain": "六六三十六——口诀后面接「三十六」"
+      },
+      {
+        "type": "formula",
+        "question": "「六六三十六」说的是哪个算式？",
+        "options": [
+          "3 × 6 = 18",
+          "5 × 6 = 30",
+          "2 × 6 = 12",
+          "6 × 6 = 36"
+        ],
+        "answer": 3,
+        "explain": "六六三十六，就是 6 × 6 = 36"
+      }
+    ]
+  }
+]

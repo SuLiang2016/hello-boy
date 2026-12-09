@@ -66,11 +66,11 @@ npm run smoke              # API 冒烟测试（需要一个运行中的服务�
 APP_BASE=/hello-boy/ npm run build      # Git Bash 里需加 MSYS_NO_PATHCONV=1，否则路径被转换
 ```
 
-日常更新流程（**`src/assets/content.json` 和 `src/math-logic.mjs` 必须一起传**，前者是服务端运行时读的内容，后者是六期起服务端 require 的共享规则模块，漏了会 MODULE_NOT_FOUND）：
+日常更新流程（**`src/assets/content.json`、`src/math-logic.mjs`、`src/catalog.mjs` 必须一起传**，前者是服务端运行时读的内容，后者是六期起服务端 require 的共享规则模块，漏了会 MODULE_NOT_FOUND）：
 
 ```bash
 # 本机构建后打包上传
-tar czf /tmp/hello-boy-app.tar.gz -C 成语学习 dist server src/assets/content.json src/math-logic.mjs scripts/backup-db.js package.json package-lock.json
+tar czf /tmp/hello-boy-app.tar.gz -C 成语学习 dist server src/assets/content.json src/math-logic.mjs src/catalog.mjs scripts/backup-db.js package.json package-lock.json
 scp /tmp/hello-boy-app.tar.gz ubuntu@123.206.218.112:/tmp/
 # 服务器上替换并重启（data/ 不受影响）
 ssh ubuntu@123.206.218.112 'sudo tar xzf /tmp/hello-boy-app.tar.gz -C /opt/hello-boy && sudo systemctl restart hello-boy'

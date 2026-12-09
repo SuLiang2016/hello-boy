@@ -1,0 +1,190 @@
+[
+  {
+    "id": "kk-1-4",
+    "group": "kk4",
+    "a": 1,
+    "b": 4,
+    "ji": 4,
+    "sentence": "一四得四",
+    "formula": "1 × 4 = 4",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "1 × 4 = ?",
+        "options": [
+          12,
+          8,
+          4,
+          16
+        ],
+        "answer": 2,
+        "explain": "一四得四，1 × 4 = 4"
+      },
+      {
+        "type": "fill",
+        "question": "一四（　）",
+        "options": [
+          "得八",
+          "十二",
+          "得四",
+          "十六"
+        ],
+        "answer": 2,
+        "explain": "一四得四——口诀后面接「得四」"
+      },
+      {
+        "type": "sentence",
+        "question": "1 × 4 的口诀是哪一句？",
+        "options": [
+          "一四得四",
+          "二四得八",
+          "三四十二",
+          "四四十六"
+        ],
+        "answer": 0,
+        "explain": "1 × 4 = 4，一四得四"
+      }
+    ]
+  },
+  {
+    "id": "kk-2-4",
+    "group": "kk4",
+    "a": 2,
+    "b": 4,
+    "ji": 8,
+    "sentence": "二四得八",
+    "formula": "2 × 4 = 8",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "2 × 4 = ?",
+        "options": [
+          4,
+          16,
+          8,
+          12
+        ],
+        "answer": 2,
+        "explain": "二四得八，2 × 4 = 8"
+      },
+      {
+        "type": "fill",
+        "question": "二四（　）",
+        "options": [
+          "得八",
+          "得四",
+          "十二",
+          "十六"
+        ],
+        "answer": 0,
+        "explain": "二四得八——口诀后面接「得八」"
+      },
+      {
+        "type": "formula",
+        "question": "「二四得八」说的是哪个算式？",
+        "options": [
+          "3 × 4 = 12",
+          "4 × 4 = 16",
+          "1 × 4 = 4",
+          "2 × 4 = 8"
+        ],
+        "answer": 3,
+        "explain": "二四得八，就是 2 × 4 = 8"
+      }
+    ]
+  },
+  {
+    "id": "kk-3-4",
+    "group": "kk4",
+    "a": 3,
+    "b": 4,
+    "ji": 12,
+    "sentence": "三四十二",
+    "formula": "3 × 4 = 12",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "3 × 4 = ?",
+        "options": [
+          8,
+          4,
+          12,
+          16
+        ],
+        "answer": 2,
+        "explain": "三四十二，3 × 4 = 12"
+      },
+      {
+        "type": "fill",
+        "question": "三四（　）",
+        "options": [
+          "得四",
+          "得八",
+          "十二",
+          "十六"
+        ],
+        "answer": 2,
+        "explain": "三四十二——口诀后面接「十二」"
+      },
+      {
+        "type": "sentence",
+        "question": "3 × 4 的口诀是哪一句？",
+        "options": [
+          "三四十二",
+          "四四十六",
+          "二四得八",
+          "一四得四"
+        ],
+        "answer": 0,
+        "explain": "3 × 4 = 12，三四十二"
+      }
+    ]
+  },
+  {
+    "id": "kk-4-4",
+    "group": "kk4",
+    "a": 4,
+    "b": 4,
+    "ji": 16,
+    "sentence": "四四十六",
+    "formula": "4 × 4 = 16",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "4 × 4 = ?",
+        "options": [
+          8,
+          4,
+          16,
+          12
+        ],
+        "answer": 2,
+        "explain": "四四十六，4 × 4 = 16"
+      },
+      {
+        "type": "fill",
+        "question": "四四（　）",
+        "options": [
+          "十六",
+          "得八",
+          "十二",
+          "得四"
+        ],
+        "answer": 0,
+        "explain": "四四十六——口诀后面接「十六」"
+      },
+      {
+        "type": "formula",
+        "question": "「四四十六」说的是哪个算式？",
+        "options": [
+          "3 × 4 = 12",
+          "1 × 4 = 4",
+          "2 × 4 = 8",
+          "4 × 4 = 16"
+        ],
+        "answer": 3,
+        "explain": "四四十六，就是 4 × 4 = 16"
+      }
+    ]
+  }
+]

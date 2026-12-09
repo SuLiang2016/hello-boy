@@ -37,8 +37,10 @@ const learnName = computed(() => content.routeName('learn', board.value))
         style="display: flex; align-items: center; gap: 14px; padding: 14px 12px; border-bottom: 2px solid rgba(61,58,54,0.06); cursor: pointer"
       >
         <div :style="{ background: '#FFF3D6', borderRadius: 14, minWidth: 84, height: 62, padding: '0 10px', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', overflow: 'hidden' }">
+          <!-- 缩略位按数据形状走，不按板块分支：有插图给插图，有积给积（口诀卡），否则给字形
+               （多音字卡 chars 是同字多读音，去重才不会出现「长长」） -->
           <span v-if="it.illustration" class="thumb-illo" v-html="it.illustration"></span>
-          <!-- 识字卡没有插图，缩略位直接给字形；多音字卡chars是同字多读音，去重才不会出现「长长」 -->
+          <b v-else-if="it.ji !== undefined" :style="{ fontSize: 25, fontWeight: 800, color: group.color }">{{ it.ji }}</b>
           <b v-else :style="{ fontSize: 25, fontWeight: 800, color: group.color, letterSpacing: '3px' }">
             {{ [...new Set(it.chars.map((c) => c.zi))].join('') }}
           </b>

@@ -86,8 +86,8 @@ const anyRemembered = computed(() => done.value.some((d) => d.remembered))
 
       <div class="card" :key="item?.id">
         <div style="text-align: center; margin-bottom: 6px">
-          <b style="font-size: 30px">{{ content.titleOf(item) }}</b>
-          <div style="color: var(--muted)">{{ content.metaOf(item) }}</div>
+          <b style="font-size: 30px">{{ content.quizTitleOf(item) }}</b>
+          <div style="color: var(--muted)">{{ content.quizMetaOf(item) }}</div>
         </div>
 
         <h2 style="line-height: 1.5">{{ q.prompt }}</h2>

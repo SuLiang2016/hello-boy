@@ -1,0 +1,378 @@
+[
+  {
+    "id": "kk-1-8",
+    "group": "kk8",
+    "a": 1,
+    "b": 8,
+    "ji": 8,
+    "sentence": "一八得八",
+    "formula": "1 × 8 = 8",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "1 × 8 = ?",
+        "options": [
+          64,
+          32,
+          8,
+          56
+        ],
+        "answer": 2,
+        "explain": "一八得八，1 × 8 = 8"
+      },
+      {
+        "type": "fill",
+        "question": "一八（　）",
+        "options": [
+          "二十四",
+          "得八",
+          "十六",
+          "四十八"
+        ],
+        "answer": 1,
+        "explain": "一八得八——口诀后面接「得八」"
+      },
+      {
+        "type": "sentence",
+        "question": "1 × 8 的口诀是哪一句？",
+        "options": [
+          "三八二十四",
+          "七八五十六",
+          "六八四十八",
+          "一八得八"
+        ],
+        "answer": 3,
+        "explain": "1 × 8 = 8，一八得八"
+      }
+    ]
+  },
+  {
+    "id": "kk-2-8",
+    "group": "kk8",
+    "a": 2,
+    "b": 8,
+    "ji": 16,
+    "sentence": "二八十六",
+    "formula": "2 × 8 = 16",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "2 × 8 = ?",
+        "options": [
+          56,
+          48,
+          24,
+          16
+        ],
+        "answer": 3,
+        "explain": "二八十六，2 × 8 = 16"
+      },
+      {
+        "type": "fill",
+        "question": "二八（　）",
+        "options": [
+          "六十四",
+          "五十六",
+          "三十二",
+          "十六"
+        ],
+        "answer": 3,
+        "explain": "二八十六——口诀后面接「十六」"
+      },
+      {
+        "type": "formula",
+        "question": "「二八十六」说的是哪个算式？",
+        "options": [
+          "2 × 8 = 16",
+          "5 × 8 = 40",
+          "7 × 8 = 56",
+          "1 × 8 = 8"
+        ],
+        "answer": 0,
+        "explain": "二八十六，就是 2 × 8 = 16"
+      }
+    ]
+  },
+  {
+    "id": "kk-3-8",
+    "group": "kk8",
+    "a": 3,
+    "b": 8,
+    "ji": 24,
+    "sentence": "三八二十四",
+    "formula": "3 × 8 = 24",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "3 × 8 = ?",
+        "options": [
+          32,
+          48,
+          24,
+          64
+        ],
+        "answer": 2,
+        "explain": "三八二十四，3 × 8 = 24"
+      },
+      {
+        "type": "fill",
+        "question": "三八（　）",
+        "options": [
+          "二十四",
+          "五十六",
+          "十六",
+          "六十四"
+        ],
+        "answer": 0,
+        "explain": "三八二十四——口诀后面接「二十四」"
+      },
+      {
+        "type": "sentence",
+        "question": "3 × 8 的口诀是哪一句？",
+        "options": [
+          "六八四十八",
+          "五八四十",
+          "二八十六",
+          "三八二十四"
+        ],
+        "answer": 3,
+        "explain": "3 × 8 = 24，三八二十四"
+      }
+    ]
+  },
+  {
+    "id": "kk-4-8",
+    "group": "kk8",
+    "a": 4,
+    "b": 8,
+    "ji": 32,
+    "sentence": "四八三十二",
+    "formula": "4 × 8 = 32",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "4 × 8 = ?",
+        "options": [
+          16,
+          24,
+          64,
+          32
+        ],
+        "answer": 3,
+        "explain": "四八三十二，4 × 8 = 32"
+      },
+      {
+        "type": "fill",
+        "question": "四八（　）",
+        "options": [
+          "四十",
+          "五十六",
+          "六十四",
+          "三十二"
+        ],
+        "answer": 3,
+        "explain": "四八三十二——口诀后面接「三十二」"
+      },
+      {
+        "type": "formula",
+        "question": "「四八三十二」说的是哪个算式？",
+        "options": [
+          "4 × 8 = 32",
+          "7 × 8 = 56",
+          "2 × 8 = 16",
+          "3 × 8 = 24"
+        ],
+        "answer": 0,
+        "explain": "四八三十二，就是 4 × 8 = 32"
+      }
+    ]
+  },
+  {
+    "id": "kk-5-8",
+    "group": "kk8",
+    "a": 5,
+    "b": 8,
+    "ji": 40,
+    "sentence": "五八四十",
+    "formula": "5 × 8 = 40",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "5 × 8 = ?",
+        "options": [
+          64,
+          56,
+          40,
+          32
+        ],
+        "answer": 2,
+        "explain": "五八四十，5 × 8 = 40"
+      },
+      {
+        "type": "fill",
+        "question": "五八（　）",
+        "options": [
+          "四十",
+          "得八",
+          "六十四",
+          "五十六"
+        ],
+        "answer": 0,
+        "explain": "五八四十——口诀后面接「四十」"
+      },
+      {
+        "type": "sentence",
+        "question": "5 × 8 的口诀是哪一句？",
+        "options": [
+          "四八三十二",
+          "七八五十六",
+          "六八四十八",
+          "五八四十"
+        ],
+        "answer": 3,
+        "explain": "5 × 8 = 40，五八四十"
+      }
+    ]
+  },
+  {
+    "id": "kk-6-8",
+    "group": "kk8",
+    "a": 6,
+    "b": 8,
+    "ji": 48,
+    "sentence": "六八四十八",
+    "formula": "6 × 8 = 48",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "6 × 8 = ?",
+        "options": [
+          64,
+          24,
+          40,
+          48
+        ],
+        "answer": 3,
+        "explain": "六八四十八，6 × 8 = 48"
+      },
+      {
+        "type": "fill",
+        "question": "六八（　）",
+        "options": [
+          "三十二",
+          "四十",
+          "二十四",
+          "四十八"
+        ],
+        "answer": 3,
+        "explain": "六八四十八——口诀后面接「四十八」"
+      },
+      {
+        "type": "formula",
+        "question": "「六八四十八」说的是哪个算式？",
+        "options": [
+          "8 × 8 = 64",
+          "3 × 8 = 24",
+          "2 × 8 = 16",
+          "6 × 8 = 48"
+        ],
+        "answer": 3,
+        "explain": "六八四十八，就是 6 × 8 = 48"
+      }
+    ]
+  },
+  {
+    "id": "kk-7-8",
+    "group": "kk8",
+    "a": 7,
+    "b": 8,
+    "ji": 56,
+    "sentence": "七八五十六",
+    "formula": "7 × 8 = 56",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "7 × 8 = ?",
+        "options": [
+          64,
+          8,
+          56,
+          32
+        ],
+        "answer": 2,
+        "explain": "七八五十六，7 × 8 = 56"
+      },
+      {
+        "type": "fill",
+        "question": "七八（　）",
+        "options": [
+          "五十六",
+          "六十四",
+          "三十二",
+          "得八"
+        ],
+        "answer": 0,
+        "explain": "七八五十六——口诀后面接「五十六」"
+      },
+      {
+        "type": "sentence",
+        "question": "7 × 8 的口诀是哪一句？",
+        "options": [
+          "四八三十二",
+          "八八六十四",
+          "五八四十",
+          "七八五十六"
+        ],
+        "answer": 3,
+        "explain": "7 × 8 = 56，七八五十六"
+      }
+    ]
+  },
+  {
+    "id": "kk-8-8",
+    "group": "kk8",
+    "a": 8,
+    "b": 8,
+    "ji": 64,
+    "sentence": "八八六十四",
+    "formula": "8 × 8 = 64",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "8 × 8 = ?",
+        "options": [
+          48,
+          24,
+          56,
+          64
+        ],
+        "answer": 3,
+        "explain": "八八六十四，8 × 8 = 64"
+      },
+      {
+        "type": "fill",
+        "question": "八八（　）",
+        "options": [
+          "三十二",
+          "四十",
+          "六十四",
+          "四十八"
+        ],
+        "answer": 2,
+        "explain": "八八六十四——口诀后面接「六十四」"
+      },
+      {
+        "type": "formula",
+        "question": "「八八六十四」说的是哪个算式？",
+        "options": [
+          "3 × 8 = 24",
+          "4 × 8 = 32",
+          "6 × 8 = 48",
+          "8 × 8 = 64"
+        ],
+        "answer": 3,
+        "explain": "八八六十四，就是 8 × 8 = 64"
+      }
+    ]
+  }
+]

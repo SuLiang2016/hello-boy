@@ -13,18 +13,33 @@ process.env.CYLY_DATA_DIR = sandbox;
 const require = createRequire(import.meta.url);
 const { BOARDS: SERVER_BOARDS } = require('../server/board-rules.js');
 const { OUTFITS: SERVER_OUTFITS } = require('../server/stars.js');
+const { BADGES: SERVER_BADGES } = require('../server/badges.js');
 
 // 前端那份是纯数据模块，不碰 pinia / content.json，所以能在 node 里直接 import
-const { BOARDS: CLIENT_BOARDS, OUTFITS: CLIENT_OUTFITS } = await import('../src/catalog.mjs');
+const { BOARDS: CLIENT_BOARDS, OUTFITS: CLIENT_OUTFITS, BADGES: CLIENT_BADGES } = await import('../src/catalog.mjs');
 
 // 两个字段集合：必须逐字相同的（服务端按它记账、前端按它找内容），和各自独有的
 const SHARED = ['board', 'groupsKey', 'itemsKey', 'unit', 'title'];
 const SERVER_ONLY = ['dir', 'groupsFile'];
-const CLIENT_ONLY = ['name', 'again', 'routes'];
+const CLIENT_ONLY = ['name', 'again', 'routes', 'icon', 'color', 'bg', 'desc'];
 
 test('板块注册表前后端两份的 board 顺序一致', () => {
   assert.deepEqual(CLIENT_BOARDS.map((b) => b.board), SERVER_BOARDS.map((b) => b.board));
-  assert.deepEqual(SERVER_BOARDS.map((b) => b.board), ['idiom', 'poem', 'shizi']);
+  assert.deepEqual(SERVER_BOARDS.map((b) => b.board), ['idiom', 'poem', 'shizi', 'kk']);
+});
+
+test('徽章注册表前后端同源（catalog 单一来源）且自身合法', () => {
+  // 服务端 require 的就是前端 import 的同一个数组——这里断言的是「只有一份」，
+  // 所以另外再核注册表本身合法，否则「前后端一致」只是自己和自己比。
+  assert.equal(SERVER_BADGES, CLIENT_BADGES);
+  const ids = SERVER_BADGES.map((b) => b.id);
+  assert.equal(new Set(ids).size, ids.length, '徽章 id 有重复');
+  const KINDS = ['learn', 'streak', 'group', 'chain', 'math'];
+  const boards = new Set(SERVER_BOARDS.map((b) => b.board));
+  for (const b of SERVER_BADGES) {
+    assert.ok(KINDS.includes(b.kind), `徽章 ${b.id} 的 kind 非法：${b.kind}`);
+    if (b.kind === 'learn') assert.ok(boards.has(b.board), `徽章 ${b.id} 指向不存在的板块 ${b.board}`);
+  }
 });
 
 test('板块注册表前后端共有字段逐项相同（groupsKey/itemsKey/unit/title）', () => {

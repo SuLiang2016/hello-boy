@@ -206,6 +206,72 @@ defineProps({
       <circle cx="640" cy="1150" r="8" fill="#FFFFFF"/>
     </template>
 
+    <!-- 七期：口诀集市。主体（棚、算盘、摊台）都画在 y 400-800 这一条里，
+         装扮间缩略图和首页首屏都只露中间一条，画在下面会被裁掉 -->
+    <template v-else-if="scene === 'scene-market'">
+      <rect width="800" height="1200" fill="#FFF7E6"/>
+      <path d="M0 640 Q200 560 400 620 T800 600 V1200 H0 Z" fill="#C8E6A0"/>
+      <path d="M0 780 Q220 730 460 772 T800 760 V1200 H0 Z" fill="#7CA982"/>
+      <!-- 三角旗 -->
+      <g fill="none" stroke="#8B5A3C" stroke-width="4" stroke-linecap="round">
+        <path d="M40 396 Q400 440 760 396"/>
+      </g>
+      <path d="M90 402 l26 44 l26 -44 z" fill="#F5B841"/><path d="M210 410 l26 44 l26 -44 z" fill="#6FA8DC"/>
+      <path d="M330 416 l26 44 l26 -44 z" fill="#E8604C"/><path d="M450 416 l26 44 l26 -44 z" fill="#A67AB5"/>
+      <path d="M570 410 l26 44 l26 -44 z" fill="#F5B841"/><path d="M690 402 l26 44 l26 -44 z" fill="#6FA8DC"/>
+      <!-- 棚柱 -->
+      <rect x="140" y="480" width="16" height="250" fill="#8B5A3C"/>
+      <rect x="644" y="480" width="16" height="250" fill="#8B5A3C"/>
+      <!-- 条纹遮阳棚 -->
+      <path d="M100 500 L700 500 L660 420 L140 420 Z" fill="#FFF7E6"/>
+      <path d="M100 500 L178 500 L190 420 L140 420 Z" fill="#E8604C"/>
+      <path d="M256 500 L334 500 L336 420 L258 420 Z" fill="#E8604C"/>
+      <path d="M412 500 L490 500 L482 420 L404 420 Z" fill="#E8604C"/>
+      <path d="M568 500 L646 500 L628 420 L550 420 Z" fill="#E8604C"/>
+      <path d="M100 500 q39 30 78 0 q39 30 78 0 q39 30 78 0 q39 30 78 0 q39 30 78 0 q39 30 78 0 q39 30 78 0 q39 30 78 0" fill="#F5B841"/>
+      <!-- 灯笼 -->
+      <g>
+        <path d="M96 500 v34" stroke="#8B5A3C" stroke-width="4"/>
+        <ellipse cx="96" cy="562" rx="30" ry="34" fill="#E8604C"/>
+        <rect x="86" y="524" width="20" height="8" rx="3" fill="#F5B841"/><rect x="86" y="592" width="20" height="8" rx="3" fill="#F5B841"/>
+        <path d="M704 500 v34" stroke="#8B5A3C" stroke-width="4"/>
+        <ellipse cx="704" cy="562" rx="30" ry="34" fill="#E8604C"/>
+        <rect x="694" y="524" width="20" height="8" rx="3" fill="#F5B841"/><rect x="694" y="592" width="20" height="8" rx="3" fill="#F5B841"/>
+      </g>
+      <!-- 摊台 -->
+      <rect x="120" y="716" width="560" height="20" rx="6" fill="#8B5A3C"/>
+      <rect x="140" y="736" width="520" height="64" fill="#A9744F"/>
+      <path d="M180 736 v64 M260 736 v64 M340 736 v64 M420 736 v64 M500 736 v64 M580 736 v64" stroke="#8B5A3C" stroke-width="4"/>
+      <!-- 台上的大算盘：口诀的视觉主体 -->
+      <rect x="226" y="548" width="348" height="150" rx="12" fill="#F8D8B8" stroke="#8B5A3C" stroke-width="8"/>
+      <path d="M234 606 h332" stroke="#8B5A3C" stroke-width="8"/>
+      <g stroke="#3D3A36" stroke-width="4">
+        <path d="M276 556 v134 M326 556 v134 M376 556 v134 M426 556 v134 M476 556 v134 M526 556 v134"/>
+      </g>
+      <g fill="#E8604C"><circle cx="276" cy="580" r="11"/><circle cx="476" cy="580" r="11"/><circle cx="526" cy="580" r="11"/></g>
+      <g fill="#F5B841"><circle cx="326" cy="580" r="11"/><circle cx="376" cy="580" r="11"/><circle cx="426" cy="580" r="11"/></g>
+      <g fill="#6FA8DC"><circle cx="276" cy="634" r="11"/><circle cx="326" cy="660" r="11"/><circle cx="376" cy="634" r="11"/></g>
+      <g fill="#E8604C"><circle cx="426" cy="660" r="11"/><circle cx="476" cy="634" r="11"/><circle cx="526" cy="660" r="11"/></g>
+      <!-- 价签：木牌上用圆点暗示口诀，不写字 -->
+      <g>
+        <path d="M178 500 v44" stroke="#8B5A3C" stroke-width="3"/>
+        <rect x="150" y="544" width="56" height="64" rx="8" fill="#FFF7E6" stroke="#8B5A3C" stroke-width="4"/>
+        <circle cx="166" cy="562" r="4" fill="#E8604C"/><circle cx="178" cy="562" r="4" fill="#E8604C"/><circle cx="190" cy="562" r="4" fill="#E8604C"/>
+        <circle cx="166" cy="590" r="4" fill="#4A7FB5"/><circle cx="178" cy="590" r="4" fill="#4A7FB5"/><circle cx="190" cy="590" r="4" fill="#4A7FB5"/>
+        <path d="M622 500 v44" stroke="#8B5A3C" stroke-width="3"/>
+        <rect x="594" y="544" width="56" height="64" rx="8" fill="#FFF7E6" stroke="#8B5A3C" stroke-width="4"/>
+        <circle cx="610" cy="562" r="4" fill="#F5B841"/><circle cx="622" cy="562" r="4" fill="#F5B841"/><circle cx="634" cy="562" r="4" fill="#F5B841"/><circle cx="646" cy="562" r="4" fill="#F5B841"/>
+        <circle cx="610" cy="590" r="4" fill="#5E8C61"/><circle cx="622" cy="590" r="4" fill="#5E8C61"/><circle cx="634" cy="590" r="4" fill="#5E8C61"/><circle cx="646" cy="590" r="4" fill="#5E8C61"/>
+      </g>
+      <!-- 算筹筒 -->
+      <rect x="168" y="668" width="34" height="48" rx="6" fill="#8B5A3C"/>
+      <path d="M174 668 l-6 -30 M184 668 l0 -34 M194 668 l6 -30" stroke="#A9744F" stroke-width="5" stroke-linecap="round"/>
+      <!-- 前景小路与散落的算筹 -->
+      <path d="M0 900 Q200 860 400 896 T800 884 V1200 H0 Z" fill="#F8D8B8"/>
+      <path d="M120 980 l70 12 M300 1030 l-64 14 M520 990 l72 -8 M640 1080 l-70 12" stroke="#A9744F" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="230" cy="940" r="10" fill="#E8604C"/><circle cx="590" cy="950" r="9" fill="#F5B841"/>
+    </template>
+
     <rect width="800" height="1200" fill="#FFF7E6" opacity="0.45"/>
   </svg>
 </template>

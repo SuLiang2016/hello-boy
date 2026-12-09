@@ -1,0 +1,331 @@
+[
+  {
+    "id": "kk-1-7",
+    "group": "kk7",
+    "a": 1,
+    "b": 7,
+    "ji": 7,
+    "sentence": "一七得七",
+    "formula": "1 × 7 = 7",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "1 × 7 = ?",
+        "options": [
+          28,
+          7,
+          14,
+          49
+        ],
+        "answer": 1,
+        "explain": "一七得七，1 × 7 = 7"
+      },
+      {
+        "type": "fill",
+        "question": "一七（　）",
+        "options": [
+          "得七",
+          "二十一",
+          "四十二",
+          "十四"
+        ],
+        "answer": 0,
+        "explain": "一七得七——口诀后面接「得七」"
+      },
+      {
+        "type": "formula",
+        "question": "「一七得七」说的是哪个算式？",
+        "options": [
+          "5 × 7 = 35",
+          "6 × 7 = 42",
+          "1 × 7 = 7",
+          "3 × 7 = 21"
+        ],
+        "answer": 2,
+        "explain": "一七得七，就是 1 × 7 = 7"
+      }
+    ]
+  },
+  {
+    "id": "kk-2-7",
+    "group": "kk7",
+    "a": 2,
+    "b": 7,
+    "ji": 14,
+    "sentence": "二七十四",
+    "formula": "2 × 7 = 14",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "2 × 7 = ?",
+        "options": [
+          42,
+          21,
+          35,
+          14
+        ],
+        "answer": 3,
+        "explain": "二七十四，2 × 7 = 14"
+      },
+      {
+        "type": "fill",
+        "question": "二七（　）",
+        "options": [
+          "二十八",
+          "四十九",
+          "三十五",
+          "十四"
+        ],
+        "answer": 3,
+        "explain": "二七十四——口诀后面接「十四」"
+      },
+      {
+        "type": "sentence",
+        "question": "2 × 7 的口诀是哪一句？",
+        "options": [
+          "三七二十一",
+          "二七十四",
+          "六七四十二",
+          "四七二十八"
+        ],
+        "answer": 1,
+        "explain": "2 × 7 = 14，二七十四"
+      }
+    ]
+  },
+  {
+    "id": "kk-3-7",
+    "group": "kk7",
+    "a": 3,
+    "b": 7,
+    "ji": 21,
+    "sentence": "三七二十一",
+    "formula": "3 × 7 = 21",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "3 × 7 = ?",
+        "options": [
+          28,
+          21,
+          49,
+          7
+        ],
+        "answer": 1,
+        "explain": "三七二十一，3 × 7 = 21"
+      },
+      {
+        "type": "fill",
+        "question": "三七（　）",
+        "options": [
+          "十四",
+          "二十一",
+          "三十五",
+          "四十九"
+        ],
+        "answer": 1,
+        "explain": "三七二十一——口诀后面接「二十一」"
+      },
+      {
+        "type": "formula",
+        "question": "「三七二十一」说的是哪个算式？",
+        "options": [
+          "6 × 7 = 42",
+          "2 × 7 = 14",
+          "3 × 7 = 21",
+          "7 × 7 = 49"
+        ],
+        "answer": 2,
+        "explain": "三七二十一，就是 3 × 7 = 21"
+      }
+    ]
+  },
+  {
+    "id": "kk-4-7",
+    "group": "kk7",
+    "a": 4,
+    "b": 7,
+    "ji": 28,
+    "sentence": "四七二十八",
+    "formula": "4 × 7 = 28",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "4 × 7 = ?",
+        "options": [
+          42,
+          21,
+          14,
+          28
+        ],
+        "answer": 3,
+        "explain": "四七二十八，4 × 7 = 28"
+      },
+      {
+        "type": "fill",
+        "question": "四七（　）",
+        "options": [
+          "得七",
+          "三十五",
+          "二十一",
+          "二十八"
+        ],
+        "answer": 3,
+        "explain": "四七二十八——口诀后面接「二十八」"
+      },
+      {
+        "type": "sentence",
+        "question": "4 × 7 的口诀是哪一句？",
+        "options": [
+          "三七二十一",
+          "四七二十八",
+          "七七四十九",
+          "二七十四"
+        ],
+        "answer": 1,
+        "explain": "4 × 7 = 28，四七二十八"
+      }
+    ]
+  },
+  {
+    "id": "kk-5-7",
+    "group": "kk7",
+    "a": 5,
+    "b": 7,
+    "ji": 35,
+    "sentence": "五七三十五",
+    "formula": "5 × 7 = 35",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "5 × 7 = ?",
+        "options": [
+          35,
+          7,
+          49,
+          28
+        ],
+        "answer": 0,
+        "explain": "五七三十五，5 × 7 = 35"
+      },
+      {
+        "type": "fill",
+        "question": "五七（　）",
+        "options": [
+          "三十五",
+          "十四",
+          "二十一",
+          "得七"
+        ],
+        "answer": 0,
+        "explain": "五七三十五——口诀后面接「三十五」"
+      },
+      {
+        "type": "formula",
+        "question": "「五七三十五」说的是哪个算式？",
+        "options": [
+          "2 × 7 = 14",
+          "3 × 7 = 21",
+          "5 × 7 = 35",
+          "6 × 7 = 42"
+        ],
+        "answer": 2,
+        "explain": "五七三十五，就是 5 × 7 = 35"
+      }
+    ]
+  },
+  {
+    "id": "kk-6-7",
+    "group": "kk7",
+    "a": 6,
+    "b": 7,
+    "ji": 42,
+    "sentence": "六七四十二",
+    "formula": "6 × 7 = 42",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "6 × 7 = ?",
+        "options": [
+          49,
+          21,
+          28,
+          42
+        ],
+        "answer": 3,
+        "explain": "六七四十二，6 × 7 = 42"
+      },
+      {
+        "type": "fill",
+        "question": "六七（　）",
+        "options": [
+          "得七",
+          "二十八",
+          "四十二",
+          "三十五"
+        ],
+        "answer": 2,
+        "explain": "六七四十二——口诀后面接「四十二」"
+      },
+      {
+        "type": "sentence",
+        "question": "6 × 7 的口诀是哪一句？",
+        "options": [
+          "三七二十一",
+          "六七四十二",
+          "一七得七",
+          "七七四十九"
+        ],
+        "answer": 1,
+        "explain": "6 × 7 = 42，六七四十二"
+      }
+    ]
+  },
+  {
+    "id": "kk-7-7",
+    "group": "kk7",
+    "a": 7,
+    "b": 7,
+    "ji": 49,
+    "sentence": "七七四十九",
+    "formula": "7 × 7 = 49",
+    "quiz": [
+      {
+        "type": "product",
+        "question": "7 × 7 = ?",
+        "options": [
+          49,
+          7,
+          21,
+          42
+        ],
+        "answer": 0,
+        "explain": "七七四十九，7 × 7 = 49"
+      },
+      {
+        "type": "fill",
+        "question": "七七（　）",
+        "options": [
+          "四十九",
+          "二十一",
+          "十四",
+          "得七"
+        ],
+        "answer": 0,
+        "explain": "七七四十九——口诀后面接「四十九」"
+      },
+      {
+        "type": "formula",
+        "question": "「七七四十九」说的是哪个算式？",
+        "options": [
+          "7 × 7 = 49",
+          "5 × 7 = 35",
+          "2 × 7 = 14",
+          "1 × 7 = 7"
+        ],
+        "answer": 0,
+        "explain": "七七四十九，就是 7 × 7 = 49"
+      }
+    ]
+  }
+]

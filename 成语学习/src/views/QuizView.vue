@@ -108,7 +108,7 @@ const LETTERS = ['A', 'B', 'C', 'D']
     <template v-if="!finished">
       <div class="topbar">
         <div class="back" @click="router.push({ name: learnName, params: { id: item.id } })"><Icon name="back" :size="26" /></div>
-        <b style="font-size: 22px; flex: 1">{{ content.titleOf(item) }}</b>
+        <b style="font-size: 22px; flex: 1">{{ content.quizTitleOf(item) }}</b>
         <span style="color: var(--muted)">第 {{ idx + 1 }} / {{ questions.length }} 题</span>
       </div>
 

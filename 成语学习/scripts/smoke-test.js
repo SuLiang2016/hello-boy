@@ -44,8 +44,9 @@ const j = (r) => r.json();
   const shiziPerGroup = {};
   for (const c of shiziCards) shiziPerGroup[c.group] = (shiziPerGroup[c.group] || 0) + 1;
   const shiziOk = Object.values(shiziPerGroup).every((n) => n === 25) && Object.keys(shiziPerGroup).length === content.shiziGroups.length;
-  log(`内容含 60 成语 + 75 古诗 + 识字每篇 25 张（已产出 ${content.shiziGroups.length} 篇）`,
-    content.idioms.length === 60 && content.poems.length === 75 && content.poemGroups.length === 5 && shiziOk);
+  log(`内容含 60 成语 + 75 古诗 + 识字每篇 25 张 + 口诀 45 句（已产出 ${content.shiziGroups.length} 篇识字）`,
+    content.idioms.length === 60 && content.poems.length === 75 && content.poemGroups.length === 5
+    && content.kkItems?.length === 45 && content.kkGroups?.length === 9 && shiziOk);
 
   const me = await fetch(base + '/me', { headers: H }).then(j);
   let p = await fetch(base + '/progress', { headers: H }).then(j);
@@ -245,6 +246,13 @@ const j = (r) => r.json();
   const mprog = await fetch(base + '/math/progress', { headers: H }).then(j);
   log('段位进度可读：已达段可选、高段上锁、最佳只认合格局', mprog.maxStage === 2 && mprog.stages[1].locked === false
     && mprog.stages[4].locked === true && mprog.stages[0].best != null);
+
+  // —— 七期：口诀板块（此时全局新学 4 条已满，口诀卡应被拦——顺带验证上限跨板块生效）——
+  const kkCard = content.kkItems.find((x) => x.group === 'kk1');
+  q = await fetch(base + '/quiz-result', { method: 'POST', headers: H, body: JSON.stringify({ idiomId: kkCard.id, correct: 3 }) }).then(j);
+  log('全局新学上限跨板块生效（口诀卡被拦，不算学会）', q.passed === true && q.capped === true && q.starsDelta === 0);
+  p = await fetch(base + '/progress', { headers: H }).then(j);
+  log('口诀板块已注册进进度总览', p.boardCounts.kk === 0 && typeof p.caps.kk?.cap === 'number');
 
   r = await fetch(base + '/login/parent', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: '123456' }),

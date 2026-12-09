@@ -25,6 +25,9 @@ const OUTFITS = [
   // 五期场景件：画面取自孩子刚学过的诗，识字卡和首页互相强化
   { id: 'scene-pond', slot: 'scene', name: '小池', price: 60 },
   { id: 'scene-fishing', slot: 'scene', name: '渔歌子', price: 80 },
+  // 七期：口诀板块上线配套（ADR 0009：目录 +90★ = 45 句 × 2★ 新增供给）
+  { id: 'scene-market', slot: 'scene', name: '口诀集市', price: 60 },
+  { id: 'abacus', slot: 'scarf', name: '算盘挂饰', price: 30 },
 ];
 
 function wallet(kidId) {

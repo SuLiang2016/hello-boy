@@ -5,6 +5,7 @@ const { polyphonic, pinyin } = require('pinyin-pro');
 const { edgeKeys, pinyinParts, hasToneMark } = require('../server/chain-utils');
 const { BOARDS } = require('../server/board-rules');
 const { typesOfGroup, checkDuoyinCard, duoyinReadingHints } = require('../server/shizi-rules');
+const { validateCard } = require('../server/kk-rules');
 
 const SRC = path.join(__dirname, '..', '..', 'content');
 
@@ -502,10 +503,26 @@ for (const word of anchorWords.keys()) {
 }
 console.log(`  链库 ${chains.length} 条，覆盖起点 ${chainStarts.size} 个，每日链前缀 ${dailyPrefixes.size} 条`);
 
+// —— 口诀卡（七期）：积与读法程序可算，按 server/kk-rules.js 整卡校验 ——
+{
+  const board = BOARDS.find((b) => b.board === 'kk');
+  const pairs = new Set();
+  const dir = path.join(SRC, board.dir);
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const items = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    for (const it of items) {
+      for (const msg of validateCard(it)) fail(msg);
+      pairs.add(`${it.a}-${it.b}`);
+    }
+    console.log(`  ${f}：${items.length} 句`);
+  }
+  if (pairs.size !== 45) fail(`口诀全集应 45 句不重不漏，实际 ${pairs.size}`);
+}
+
 // —— 内容 id 规则（ADR 0006）：跨板块全局唯一、新板块带前缀、只增不删 ——
 // 主键是 (kid_id, idiom_id)，board 不在主键里，所以 id 必须全局唯一；目前没有别的地方在查。
-// 成语/古诗是存量 id（无前缀），识字用 zi-；以后的新板块必须在这里登记前缀（乘法口诀计划 kk-）。
-const ID_PREFIX = { idiom: null, poem: null, shizi: 'zi-' };
+// 成语/古诗是存量 id（无前缀），识字用 zi-；以后的新板块必须在这里登记前缀（口诀 kk-）。
+const ID_PREFIX = { idiom: null, poem: null, shizi: 'zi-', kk: 'kk-' };
 const idSeen = new Map();
 for (const b of BOARDS) {
   if (!(b.board in ID_PREFIX)) fail(`板块 ${b.board} 没在 ID_PREFIX 里登记前缀（新板块必须带前缀）`);

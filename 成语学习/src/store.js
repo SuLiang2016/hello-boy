@@ -33,9 +33,15 @@ export function useContent() {
   const unitOf = (board) => boardDef(board)?.unit || '个'
   const nameOf = (board) => boardDef(board)?.name || '内容'
   const totalOf = (board) => groupsOf(board).reduce((n, g) => n + ofGroup(g.key).length, 0)
-  const titleOf = (item) => item?.word || item?.title || ''
-  const metaOf = (item) => (item?.word ? item.pinyin : `${item?.dynasty || ''} · ${item?.author || ''}`)
-  const meaningPrompt = (item) => (item?.lines ? `《${item.title}》这首诗讲了什么？` : `「${item?.word}」是什么意思？`)
+  const titleOf = (item) => item?.word || item?.title || item?.formula || ''
+  const metaOf = (item) => item?.word
+    ? item.pinyin
+    : (item?.sentence || `${item?.dynasty || ''} · ${item?.author || ''}`)
+  const meaningPrompt = (item) => (item?.lines ? `《${item.title}》这首诗讲了什么？` : item?.sentence ? `「${item.sentence}」说的是哪个算式？` : `「${item?.word}」是什么意思？`)
+  // 答题页/复习页的标题不能把答案印在屏幕上：口诀卡的 titleOf 就是算式、metaOf 就是口诀句，
+  // 测验三题（选积、补口诀、互选）全靠它们藏答案，所以答题时只给不泄题的中性标题。
+  const quizTitleOf = (item) => (item?.sentence ? '一句口诀' : titleOf(item))
+  const quizMetaOf = (item) => (item?.sentence ? '' : metaOf(item))
   const routeName = (kind, board) => boardDef(board)?.routes?.[kind] || 'groups'
 
   return {
@@ -43,46 +49,12 @@ export function useContent() {
     chainWords,
     groupsOf, boardOfGroup, boardOfItem, ofGroup, groupOf,
     boardDef, unitOf, nameOf, totalOf, groupsOfBoard,
-    titleOf, metaOf, meaningPrompt, routeName,
+    titleOf, metaOf, meaningPrompt, quizTitleOf, quizMetaOf, routeName,
   }
 }
 
-export const BADGES = [
-  { id: 'learn-10', name: '成语小书生', hint: '学会 10 个成语', color: '#F5B841' },
-  { id: 'learn-30', name: '成语小达人', hint: '学会 30 个成语', color: '#F5B841' },
-  { id: 'learn-60', name: '成语大王', hint: '学会全部 60 个成语', color: '#F5B841' },
-  { id: 'streak-3', name: '三天小火苗', hint: '连续打卡 3 天', color: '#E8604C' },
-  { id: 'streak-7', name: '一鼓作气', hint: '连续打卡 7 天', color: '#E8604C' },
-  { id: 'streak-14', name: '锲而不舍', hint: '连续打卡 14 天', color: '#E8604C' },
-  { id: 'streak-30', name: '恒心传奇', hint: '连续打卡 30 天', color: '#E8604C' },
-  { id: 'group-dongwu', name: '动物大师', hint: '学完「动物伙伴」', color: '#F09A4A' },
-  { id: 'group-shuzi', name: '数字大师', hint: '学完「神奇的数字」', color: '#6FA8DC' },
-  { id: 'group-ziran', name: '自然大师', hint: '学完「大自然」', color: '#7CA982' },
-  { id: 'group-renwu', name: '人物大师', hint: '学完「了不起的人」', color: '#E8604C' },
-  { id: 'group-jizhi', name: '智慧大师', hint: '学完「聪明办法」', color: '#A67AB5' },
-  { id: 'group-shenhua', name: '神话大师', hint: '学完「神话传说」', color: '#F5B841' },
-  { id: 'poem-10', name: '古诗小书生', hint: '学会 10 首古诗', color: '#6FA8DC' },
-  { id: 'poem-30', name: '古诗小达人', hint: '学会 30 首古诗', color: '#6FA8DC' },
-  { id: 'poem-75', name: '古诗大王', hint: '学会全部 75 首古诗', color: '#6FA8DC' },
-  { id: 'group-siji', name: '四季大师', hint: '学完「四季风光」', color: '#6FA8DC' },
-  { id: 'group-shanshui', name: '山水大师', hint: '学完「山水田园」', color: '#7CA982' },
-  { id: 'group-huaren', name: '情谊大师', hint: '学完「思念与送别」', color: '#A67AB5' },
-  { id: 'group-yongwu', name: '明理大师', hint: '学完「咏物明理」', color: '#F09A4A' },
-  { id: 'group-jiaguo', name: '家国大师', hint: '学完「家国与童年」', color: '#E8604C' },
-  // 五期：识字板块 7 枚（与服务端 badges.js 同步）
-  { id: 'shizi-10', name: '识字小书生', hint: '学会 10 组字', color: '#5E8C61' },
-  { id: 'shizi-30', name: '识字小达人', hint: '学会 30 组字', color: '#5E8C61' },
-  { id: 'shizi-100', name: '识字大王', hint: '学会全部 100 组字', color: '#5E8C61' },
-  { id: 'group-xingjin', name: '形近大师', hint: '学完「形近字」', color: '#4A7FB5' },
-  { id: 'group-duoyin', name: '多音大师', hint: '学完「多音字」', color: '#F5B841' },
-  { id: 'group-tongyin', name: '同音大师', hint: '学完「同音字」', color: '#5E8C61' },
-  { id: 'group-yicuo', name: '易错大师', hint: '学完「易错字」', color: '#A67AB5' },
-  { id: 'chain-10', name: '接龙高手', hint: '完成 10 局接龙', color: '#A67AB5' },
-  // 六期：口算闪卡（与服务端 badges.js 同步）
-  { id: 'math-10', name: '口算小学徒', hint: '完成 10 局口算', color: '#4A7FB5' },
-  { id: 'math-50', name: '口算小快手', hint: '完成 50 局口算', color: '#4A7FB5' },
-  { id: 'math-100', name: '口算大王', hint: '完成 100 局口算', color: '#4A7FB5' },
-]
+// 徽章注册表已收进 catalog.mjs 前后端共用（ADR 0005 契约面），这里转发给老引用
+export { BADGES } from './catalog.mjs'
 
 export const AVATARS = ['panda', 'rabbit', 'fox', 'tiger', 'owl', 'chick', 'frog', 'lion']
 

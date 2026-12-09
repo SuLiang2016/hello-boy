@@ -68,7 +68,7 @@ function openChain() {
       >
         <div style="display: flex; align-items: center; gap: 12px">
           <div :style="{ background: g.color, color: '#fff', width: 56, height: 56, borderRadius: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 800 }">
-            {{ g.name[0] }}
+            {{ g.badge || g.name[0] }}
           </div>
           <div>
             <b style="font-size: 21px">{{ g.name }}</b>
