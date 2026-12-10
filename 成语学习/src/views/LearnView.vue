@@ -14,6 +14,14 @@ const content = useContent()
 const item = computed(() => content.byId[route.params.id])
 const board = computed(() => content.boardOfItem(item.value) || route.meta.board || 'idiom')
 const group = computed(() => (item.value ? content.groupOf(item.value.group) : null))
+// 顶栏副标题不能印要背的答案：口诀卡的 sentence 就是口诀本身，抬眼就能看见，「换你考自己」那一步就白设计了。
+// 答题页早有同样的避让（store.js 的 quizMetaOf），这里补学习页这一处；只此一处，
+// 篇章列表、进度页、复习页仍照旧显示口诀——那里它是识别卡片用的，不是答案。
+const metaLine = computed(() => {
+  const it = item.value
+  if (!it) return ''
+  return [it.sentence ? '' : content.metaOf(it), group.value?.name].filter(Boolean).join('　·　')
+})
 const groupsName = computed(() => content.routeName('groups', board.value))
 const quizName = computed(() => content.routeName('quiz', board.value))
 const cardComp = computed(() => CARD_COMPONENTS[board.value])
@@ -54,7 +62,7 @@ const capped = computed(() => {
       <div class="back" @click="router.back()"><Icon name="back" :size="26" /></div>
       <div style="flex: 1; min-width: 0">
         <b style="font-size: 26px">{{ content.titleOf(item) }}</b>
-        <div style="color: var(--muted)">{{ content.metaOf(item) }}<template v-if="group">　·　{{ group.name }}</template></div>
+        <div style="color: var(--muted)">{{ metaLine }}</div>
       </div>
       <div style="display: flex; gap: 2px; align-items: center">
         <Icon v-if="session.isRemembered(item.id)" name="crown" :size="24" style="color: #C79213" />

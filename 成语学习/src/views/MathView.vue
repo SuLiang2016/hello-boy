@@ -124,7 +124,7 @@ onUnmounted(() => { clearInterval(timer); clearTimeout(revealTimer) })
 </script>
 
 <template>
-  <div class="page" style="max-width: 640px">
+  <div class="page page-no-nav" :class="{ playing: view === 'play' }" style="max-width: 640px">
     <div class="topbar">
       <div class="back" @click="view === 'play' ? quit() : router.back()"><Icon name="back" :size="26" /></div>
       <div style="flex: 1; min-width: 0">
@@ -231,6 +231,12 @@ onUnmounted(() => { clearInterval(timer); clearTimeout(revealTimer) })
   border-bottom: 3px dashed var(--muted); display: inline-block; padding: 0 30px 4px;
 }
 .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+/* 一屏一题时把整页撑满视口，键盘靠到屏幕底部（DESIGN 六期「底部键盘」）：
+   孩子拇指的自然活动区在下半屏，键盘浮在中上部等于让他每次都抬手。
+   内容超过一屏时 auto margin 自然失效，不会挤压或溢出。 */
+.playing { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+/* padding-top 保住键盘与题卡之间的 18px：内容超过一屏时 auto margin 会归零，只靠 margin-top 会贴住题卡 */
+.playing .keypad { margin-top: auto; padding-top: 18px; }
 .key {
   font-size: 28px; font-weight: 700; padding: 16px 0; border-radius: 16px;
   border: none; background: #fff; color: var(--ink, #3D3A36); box-shadow: 0 2px 0 #E8DFC8;
