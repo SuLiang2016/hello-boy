@@ -48,7 +48,7 @@ npm start                  # 启动服务（默认 4173，改端口：server/con
 npm run dev                # 前端开发模式（5173，代理 API 到 4173）
 npm run smoke              # API 冒烟测试（需要一个运行中的服务）
 npm run backup:db          # 给数据库打快照（VACUUM INTO，服务运行中也安全），部署前先跑
-npm run check:db           # 打当前库十张表的行数，与快照那组数字对账，部署后跑一次
+npm run check:db           # 打当前库各表的行数，与快照那组数字对账，部署后跑一次
 ```
 
 ## 云端部署（腾讯云）
@@ -88,11 +88,12 @@ ssh ubuntu@123.206.218.112 'sudo tar xzf /tmp/hello-boy-app.tar.gz -C /opt/hello
 
 ```bash
 # 在服务器上跑（服务运行中也安全：VACUUM INTO 读的是逻辑内容，WAL 里已提交的也一起落盘）
+# 必须带 CYLY_DATA_DIR：脚本按自身位置推 ../data，放到 /tmp 就会去找 /data/app.db 报「找不到数据库」
 scp 成语学习/scripts/backup-db.js ubuntu@123.206.218.112:/tmp/
-ssh ubuntu@123.206.218.112 'node --experimental-sqlite /tmp/backup-db.js 20261026-2030'
+ssh ubuntu@123.206.218.112 'CYLY_DATA_DIR=/opt/hello-boy/data node --experimental-sqlite /tmp/backup-db.js 20261210-2206'
 ```
 
-快照写到 `data/backup/pre-deploy-<tag>.db`，同时打印十张表的行数。**部署完再用 `--check` 打一次当前库的行数，和快照那组数字一致才算过**——基准是本次快照打出来的数字，不是写死的常量：
+快照写到 `data/backup/pre-deploy-<tag>.db`，同时打印各表（含 math_plays）的行数。**部署完再用 `--check` 打一次当前库的行数，和快照那组数字一致才算过**——基准是本次快照打出来的数字，不是写死的常量：
 
 ```bash
 ssh ubuntu@123.206.218.112 'node --experimental-sqlite /tmp/backup-db.js --check'
